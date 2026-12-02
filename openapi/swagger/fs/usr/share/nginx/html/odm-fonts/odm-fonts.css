@@ -1,0 +1,94 @@
+/*
+ * ODM-13993: the API page uses ODM's font, IBM Plex Sans, served from this image so it
+ * works without internet access. The selectors are those that swagger-ui.css (v5.35.1)
+ * gives a sans-serif font; monospace code stays as it is.
+ */
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./IBMPlexSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("./IBMPlexSans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./IBMPlexSans-Bold.woff2") format("woff2");
+}
+
+body,
+.swagger-ui,
+.swagger-ui .btn,
+.swagger-ui .btn.cancel,
+.swagger-ui .dialog-ux .modal-ux-content h4,
+.swagger-ui .dialog-ux .modal-ux-content p,
+.swagger-ui .dialog-ux .modal-ux-header h3,
+.swagger-ui .download-contents,
+.swagger-ui .errors-wrapper hgroup h4,
+.swagger-ui .helvetica,
+.swagger-ui .info .title,
+.swagger-ui .info .title small pre,
+.swagger-ui .info a,
+.swagger-ui .info h1,
+.swagger-ui .info h2,
+.swagger-ui .info h3,
+.swagger-ui .info h4,
+.swagger-ui .info h5,
+.swagger-ui .info li,
+.swagger-ui .info p,
+.swagger-ui .info table,
+.swagger-ui .json-schema-2020-12__title,
+.swagger-ui .json-schema-2020-12-expand-deep-button,
+.swagger-ui .loading-container .loading:after,
+.swagger-ui .model-deprecated-warning,
+.swagger-ui .model-title,
+.swagger-ui .opblock .opblock-section-header h4,
+.swagger-ui .opblock .opblock-section-header>label,
+.swagger-ui .opblock .opblock-summary-description,
+.swagger-ui .opblock .opblock-summary-method,
+.swagger-ui .opblock-description-wrapper,
+.swagger-ui .opblock-description-wrapper h4,
+.swagger-ui .opblock-description-wrapper p,
+.swagger-ui .opblock-external-docs-wrapper,
+.swagger-ui .opblock-external-docs-wrapper h4,
+.swagger-ui .opblock-external-docs-wrapper p,
+.swagger-ui .opblock-tag,
+.swagger-ui .opblock-tag small,
+.swagger-ui .opblock-title_normal,
+.swagger-ui .opblock-title_normal h4,
+.swagger-ui .opblock-title_normal p,
+.swagger-ui .parameter__name,
+.swagger-ui .response-col_links,
+.swagger-ui .response-col_status,
+.swagger-ui .responses-inner h4,
+.swagger-ui .responses-inner h5,
+.swagger-ui .scheme-container .schemes>.schemes-server-container>label,
+.swagger-ui .scopes h2,
+.swagger-ui .servers>label,
+.swagger-ui .system-sans-serif,
+.swagger-ui .tab li,
+.swagger-ui .topbar .download-url-wrapper .download-url-button,
+.swagger-ui .topbar a,
+.swagger-ui button,
+.swagger-ui input,
+.swagger-ui label,
+.swagger-ui optgroup,
+.swagger-ui section h3,
+.swagger-ui section.models h4,
+.swagger-ui section.models h5,
+.swagger-ui select,
+.swagger-ui table thead tr td,
+.swagger-ui table thead tr th {
+    font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+}
