@@ -1,7 +1,8 @@
 /*
- * ODM-13993: the API page uses ODM's font, IBM Plex Sans, served from this image so it
- * works without internet access. The selectors are those that swagger-ui.css (v5.35.1)
- * gives a sans-serif font; monospace code stays as it is.
+ * The API page uses ODM's font, IBM Plex Sans, served from this image so it
+ * works without internet access. Its licence is OFL.txt beside this file. The
+ * selectors are those that swagger-ui.css (v5.35.1) gives a sans-serif font;
+ * monospace code stays as it is.
  */
 @font-face {
     font-family: "IBM Plex Sans";
