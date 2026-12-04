@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `sample` API: `/api/v1/samples`. These endpoints give the same results.
+
     This swagger page describes the sampleCurator APIs.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -20,6 +22,7 @@ tags:
 paths:
   /api/v1/as-curator/samples:
     get:
+      deprecated: true
       description: |-
         Retrieve sample metadata objects by searching/listing sample metadata.
 
@@ -73,14 +76,15 @@ paths:
         schema:
           type: boolean
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -153,6 +157,7 @@ paths:
       - Sample SPoT as Curator
   /api/v1/as-curator/samples/{id}:
     get:
+      deprecated: true
       operationId: getSampleAsCurator
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -168,14 +173,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -198,7 +204,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -211,6 +217,7 @@ paths:
       tags:
       - Sample SPoT as Curator
     patch:
+      deprecated: true
       description: |-
         ## Basic operation
         The object metadata is updated using the supplied map of attribute names to attribute values. There are two cases:
@@ -252,7 +259,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -267,6 +274,7 @@ paths:
       x-codegen-request-body-name: body
   /api/v1/as-curator/samples/{id}/versions:
     get:
+      deprecated: true
       description: Use this endpoint to retrieve a list of version IDs of sample
         objects or sample groups.
       operationId: getSampleVersionsAsCurator
@@ -305,6 +313,7 @@ paths:
       - Sample SPoT as Curator
   /api/v1/as-curator/samples/{id}/versions/{version}:
     get:
+      deprecated: true
       description: Use this endpoint to retrieve metadata of a sample object or sample
         group by version ID.
       operationId: getSampleByVersionAsCurator
@@ -328,14 +337,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -358,7 +368,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\

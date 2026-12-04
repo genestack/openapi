@@ -53,74 +53,46 @@
 
 
     <section>
-      <h4>Query/retrieve data</h4>
+      <h4>Study data</h4>
       <ul>
-
-
           <li>
-            <a href="/swagger/?urls.primaryName=integrationUser">integrationUser</a> - API endpoints designed for executing inquiries across Life Sciences data (including multi-omics). Use these endpoints to search for and retrieve metadata and data related to studies, samples, and other data types based on a specific query
+            <a href="/swagger/?urls.primaryName=study">study</a> - API endpoints to find, get and update studies and study metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=studyUser">studyUser</a> - API endpoints for retrieving only study metadata
+            <a href="/swagger/?urls.primaryName=sample">sample</a> - API endpoints to find, get and update samples and sample metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=sampleUser">sampleUser</a> - API endpoints for retrieving only sample metadata
+            <a href="/swagger/?urls.primaryName=library">library</a> - API endpoints to find, get and update libraries and library metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=libraryUser">libraryUser</a> - API endpoints for retrieving only library metadata
+            <a href="/swagger/?urls.primaryName=preparation">preparation</a> - API endpoints to find, get and update preparations and preparation metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=preparationUser">preparationUser</a> - API endpoints for retrieving only preparation metadata
+            <a href="/swagger/?urls.primaryName=cell">cell</a> - API endpoints to get cells and cell metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=cellUser">cellUser</a> - API endpoints for retrieving cell data or metadata
+            <a href="/swagger/?urls.primaryName=expression">expression</a> - API endpoints to find, get and update any tabular data (not only expression data), except Gene Variant or Flow Cytometry data
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=expressionUser">expressionUser</a> - API endpoints for retrieving any tabular data (not only expression data) except Gene Variant or Flow Cytometry
+            <a href="/swagger/?urls.primaryName=variant">variant</a> - API endpoints to find, get and update variant data and metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=variantUser">variantUser</a> - API endpoints for retrieving only variant data or metadata
+            <a href="/swagger/?urls.primaryName=flowCytometry">flowCytometry</a> - API endpoints to find, get and update flow cytometry data and metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=flowCytometryUser">flowCytometryUser</a> - API endpoints for retrieving only flow cytometry data or metadata
+            <a href="/swagger/?urls.primaryName=file">file</a> - API endpoints to find and download the files of a study, and to get file metadata
           </li>
           <li>
-              <a href="/swagger/?urls.primaryName=fileUser">fileUser</a> - API endpoints for retrieving data or metadata of files, attached to a study
+            <a href="/swagger/?urls.primaryName=integration">integration</a> - API endpoints to search across studies and omics data, to link and unlink objects, and to validate and publish studies
           </li>
       </ul>
+      <p>
+        The study access of the user controls access to each object.
+      </p>
     </section>
     <section>
-      <h4>Import/curate data</h4>
+      <h4>Data import, data management and tasks</h4>
       <ul>
-
-
-          <li>
-            <a href="/swagger/?urls.primaryName=integrationCurator">integrationCurator</a> - API endpoints to link experimental data/metadata to samples, and samples to studies
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=studyCurator">studyCurator</a> - API endpoints to add, delete and update studies and study metadata
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=sampleCurator">sampleCurator</a> - API endpoints to add, delete and update samples and sample metadata
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=libraryCurator">libraryCurator</a> - API endpoints to add, delete and update libraries and library metadata
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=preparationCurator">preparationCurator</a> - API endpoints to add, delete and update preparations and preparation metadata
-          </li>
-          <li>
-              <a href="/swagger/?urls.primaryName=cellCurator">cellCurator</a> - API endpoints for retrieving cell data or metadata
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=expressionCurator">expressionCurator</a> - API endpoints to add, delete and update any tabular data (not only expression data) except Gene Variant or Flow Cytometry
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=variantCurator">variantCurator</a> - API endpoints to add, delete and update variant data and metadata
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=flowCytometryCurator">flowCytometryCurator</a> - API endpoints to add, delete and update flow cytometry data and metadata
-          </li>
           <li>
             <a href="/swagger/?urls.primaryName=job">job</a> - API endpoints to run asynchronous jobs (import datasets, metadata e.t.c)
           </li>
@@ -129,9 +101,6 @@
           </li>
           <li>
             <a href="/swagger/?urls.primaryName=manageData">manageData</a> - API endpoints for managing data
-          </li>
-          <li>
-              <a href="/swagger/?urls.primaryName=fileCurator">fileCurator</a> - API endpoints for managing files, attached to a study
           </li>
       </ul>
     </section>
@@ -176,6 +145,87 @@
           </li>
       </ul>
   </section>
+
+    <section>
+      <h4>Deprecated: Query/retrieve data</h4>
+      <p>
+        Deprecated. These endpoints give the same results as the Study data endpoints. Use the Study data endpoints.
+      </p>
+      <ul>
+
+
+          <li>
+            <a href="/swagger/?urls.primaryName=integrationUser">integrationUser</a> - API endpoints designed for executing inquiries across Life Sciences data (including multi-omics). Use these endpoints to search for and retrieve metadata and data related to studies, samples, and other data types based on a specific query
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=studyUser">studyUser</a> - API endpoints for retrieving only study metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=sampleUser">sampleUser</a> - API endpoints for retrieving only sample metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=libraryUser">libraryUser</a> - API endpoints for retrieving only library metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=preparationUser">preparationUser</a> - API endpoints for retrieving only preparation metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=cellUser">cellUser</a> - API endpoints for retrieving cell data or metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=expressionUser">expressionUser</a> - API endpoints for retrieving any tabular data (not only expression data) except Gene Variant or Flow Cytometry
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=variantUser">variantUser</a> - API endpoints for retrieving only variant data or metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=flowCytometryUser">flowCytometryUser</a> - API endpoints for retrieving only flow cytometry data or metadata
+          </li>
+          <li>
+              <a href="/swagger/?urls.primaryName=fileUser">fileUser</a> - API endpoints for retrieving data or metadata of files, attached to a study
+          </li>
+      </ul>
+    </section>
+    <section>
+      <h4>Deprecated: Import/curate data</h4>
+      <p>
+        Deprecated. These endpoints give the same results as the Study data endpoints. Use the Study data endpoints.
+      </p>
+      <ul>
+
+
+          <li>
+            <a href="/swagger/?urls.primaryName=integrationCurator">integrationCurator</a> - API endpoints to link experimental data/metadata to samples, and samples to studies
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=studyCurator">studyCurator</a> - API endpoints to add, delete and update studies and study metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=sampleCurator">sampleCurator</a> - API endpoints to add, delete and update samples and sample metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=libraryCurator">libraryCurator</a> - API endpoints to add, delete and update libraries and library metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=preparationCurator">preparationCurator</a> - API endpoints to add, delete and update preparations and preparation metadata
+          </li>
+          <li>
+              <a href="/swagger/?urls.primaryName=cellCurator">cellCurator</a> - API endpoints for retrieving cell data or metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=expressionCurator">expressionCurator</a> - API endpoints to add, delete and update any tabular data (not only expression data) except Gene Variant or Flow Cytometry
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=variantCurator">variantCurator</a> - API endpoints to add, delete and update variant data and metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=flowCytometryCurator">flowCytometryCurator</a> - API endpoints to add, delete and update flow cytometry data and metadata
+          </li>
+          <li>
+              <a href="/swagger/?urls.primaryName=fileCurator">fileCurator</a> - API endpoints for managing files, attached to a study
+          </li>
+      </ul>
+    </section>
 
   <section>
     <h4>Example scripts</h4>
