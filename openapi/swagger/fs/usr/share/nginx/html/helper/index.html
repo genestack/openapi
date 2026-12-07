@@ -11,6 +11,8 @@
   <head>
   <title>API Documentation — Open Data Manager — Genestack</title>
     <meta charset="UTF-8" />
+    <!-- The icon of the ODM UI. Without a link, the browser asks for /favicon.ico, which ODM does not serve. -->
+    <link rel="icon" href="/ui/favicon.ico" type="image/x-icon" />
     <link
       rel="stylesheet"
       href="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.9/css/bootstrap.min.css"
@@ -53,7 +55,7 @@
 
 
     <section>
-      <h4>Study data</h4>
+      <h4>Retrieve and curate data</h4>
       <ul>
           <li>
             <a href="/swagger/?urls.primaryName=study">study</a> - API endpoints to find, get and update studies and study metadata
@@ -119,7 +121,7 @@
       </ul>
     </section>
     <section>
-      <h4>Organisation administration</h4>
+      <h4>Users and groups administration</h4>
       <ul>
           <li>
             <a href="/swagger/?urls.primaryName=scimUsers">scimUsers</a> - API endpoints to add, edit and remove users
@@ -149,7 +151,7 @@
     <section>
       <h4>Deprecated: Query/retrieve data</h4>
       <p>
-        Deprecated. These endpoints give the same results as the Study data endpoints. Use the Study data endpoints.
+        Deprecated. Use the "Retrieve and curate data" endpoints, which give the same results.
       </p>
       <ul>
 
@@ -187,9 +189,9 @@
       </ul>
     </section>
     <section>
-      <h4>Deprecated: Import/curate data</h4>
+      <h4>Deprecated: Curate data</h4>
       <p>
-        Deprecated. These endpoints give the same results as the Study data endpoints. Use the Study data endpoints.
+        Deprecated. Use the "Retrieve and curate data" endpoints, which give the same results.
       </p>
       <ul>
 
