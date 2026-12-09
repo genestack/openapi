@@ -478,9 +478,8 @@ paths:
     post:
       description: |-
         Queues an export step on a READY run with no step queued or running, approving its latest successful
-        transformation: the run's Pod writes the Package to the run's default bucket under
-        `harmonisation/runs/<run id>/<step id>/`, and imports its study and samples into ODM as the user, linked. The
-        step's `upload` says what was imported and where the Package is. After a successful export the run takes no
+        transformation: the run's Pod builds the Package and uploads its study and samples to ODM's multipart
+        imports as the user, linked. The step's `upload` says what was imported. After a successful export the run takes no
         more pipeline steps. ODM then finishes the run itself, as `.../finish` does, without a call to it: the run is
         FINISHING until its Pod has shut down, then FINISHED.
       operationId: exportHarmonisationRun
@@ -502,7 +501,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, or the run has no default bucket.
+          description: The run id is not a number.
         "401":
           content: {}
           description: |-
@@ -1194,16 +1193,6 @@ components:
           type: string
         expressionGroupAccessions:
           description: One per imported GCT file; empty without any, and for export.
-          items:
-            type: string
-          readOnly: true
-          type: array
-        packageBucket:
-          description: The bucket an export step wrote its Package to.
-          readOnly: true
-          type: string
-        packageKeys:
-          description: Every key an export step wrote its Package's files to.
           items:
             type: string
           readOnly: true
