@@ -135,6 +135,12 @@ RUN apk add bash --no-cache && \
     apk del bash && \
     apk upgrade --no-cache --repository http://dl-cdn.alpinelinux.org/alpine/edge/main sqlite-libs
 
+# The API page uses ODM's font, IBM Plex Sans, from this image (odm-fonts/), after
+# Swagger UI's own stylesheets.
+RUN sed -i 's#<link rel="stylesheet" type="text/css" href="index.css" />#&\n    <link rel="stylesheet" type="text/css" href="./odm-fonts/odm-fonts.css" />#' \
+        /usr/share/nginx/html/index.html && \
+    grep -q 'odm-fonts/odm-fonts.css' /usr/share/nginx/html/index.html
+
 # The helper page loads the specs through a relative path.
 RUN ln -s /usr/share/nginx/html/yaml /usr/share/nginx/html/helper/yaml
 
