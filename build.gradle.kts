@@ -22,6 +22,18 @@ val openApiVersion: String = System.getenv("OPENAPI_VERSION")
 val mergedFileName = "odmApi.yaml"
 val mergedFilePath = "${sourceDirectory}/${mergedFileName}"
 
+// The old (e.g. ExpressionUser + ExpressionCurator) and new (e.g. Expression) operations share these response schemas,
+// and the generator names a shared schema after the first operation in alphabetical order. Keep the names that
+// the client had before the common endpoints, because client code imports them.
+// Remove this block after deprecated endpoints deletion
+val keptInlineSchemaNames = mapOf(
+    "getExpression" to listOf("", "_feature", "_itemOrigin"),
+    "getFlowCytometry" to listOf("", "_feature", "_value"),
+    "getVariant" to listOf("", "_variant")
+).flatMap { (operationId, suffixes) ->
+    suffixes.map { "${operationId}_200_response$it" to "${operationId}AsCurator_200_response$it" }
+}.toMap()
+
 tasks {
     val mergeSpecifications by registering(MergeSpecifications::class) {
         inputFiles.set(provider { // provider to calculate during runtime, not configuration loading time
@@ -41,6 +53,7 @@ tasks {
         gitUserId.set("genestack")
         gitRepoId.set("openapi")
         nameMappings.set(mapOf("genestack:accession" to "genestackaccession"))
+        inlineSchemaNameMappings.set(keptInlineSchemaNames)
         configOptions = mapOf(
             "packageVersion" to openApiVersion,
             // Workaround for https://github.com/OpenAPITools/openapi-generator/issues/21619
@@ -61,6 +74,7 @@ tasks {
         gitUserId.set("genestack")
         gitRepoId.set("openapi")
         nameMappings.set(mapOf("genestack:accession" to "genestackaccession"))
+        inlineSchemaNameMappings.set(keptInlineSchemaNames)
         configOptions = mapOf(
             "packageVersion" to openApiVersion
 //            "disallowAdditionalPropertiesIfNotPresent" to "true"

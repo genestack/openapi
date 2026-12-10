@@ -11,6 +11,8 @@
   <head>
   <title>API Documentation — Open Data Manager — Genestack</title>
     <meta charset="UTF-8" />
+    <!-- The ODM icon of this image. Without a link, the browser asks for /favicon.ico, which ODM does not serve. -->
+    <link rel="icon" href="/swagger/favicon.ico" type="image/x-icon" />
     <link
       rel="stylesheet"
       href="//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.9/css/bootstrap.min.css"
@@ -53,7 +55,104 @@
 
 
     <section>
-      <h4>Query/retrieve data</h4>
+      <h4>Retrieve and curate data</h4>
+      <ul>
+          <li>
+            <a href="/swagger/?urls.primaryName=study">study</a> - API endpoints to find, get and update studies and study metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=sample">sample</a> - API endpoints to find, get and update samples and sample metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=library">library</a> - API endpoints to find, get and update libraries and library metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=preparation">preparation</a> - API endpoints to find, get and update preparations and preparation metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=cell">cell</a> - API endpoints to get cells and cell metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=expression">expression</a> - API endpoints to find, get and update any tabular data (not only expression data), except Gene Variant or Flow Cytometry data
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=variant">variant</a> - API endpoints to find, get and update variant data and metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=flowCytometry">flowCytometry</a> - API endpoints to find, get and update flow cytometry data and metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=file">file</a> - API endpoints to find and download the files of a study, and to get file metadata
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=integration">integration</a> - API endpoints to search across studies and omics data, to link and unlink objects, and to validate and publish studies
+          </li>
+      </ul>
+      <p>
+        The study access of the user controls access to each object.
+      </p>
+    </section>
+    <section>
+      <h4>Data import, data management and tasks</h4>
+      <ul>
+          <li>
+            <a href="/swagger/?urls.primaryName=job">job</a> - API endpoints to run asynchronous jobs (import datasets, metadata e.t.c)
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=tasks">tasks</a> - API endpoints to work with asynchronous tasks
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=manageData">manageData</a> - API endpoints for managing data
+          </li>
+      </ul>
+    </section>
+    <section>
+      <h4>Data sources</h4>
+      <ul>
+          <li>
+              <a href="/swagger/?urls.primaryName=templates">templates</a> - API endpoints to list metadata templates and retrieve a template with its fields
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=xrefsets">xrefsets</a> - Experimental API endpoints to create, delete, update and query cross-reference entries
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=referenceGenome">referenceGenome</a> - API endpoints to create, query and delete reference genomes
+          </li>
+      </ul>
+    </section>
+    <section>
+      <h4>Users and groups administration</h4>
+      <ul>
+          <li>
+            <a href="/swagger/?urls.primaryName=scimUsers">scimUsers</a> - API endpoints to add, edit and remove users
+          </li>
+          <li>
+            <a href="/swagger/?urls.primaryName=scimGroups">scimGroups</a> - API endpoints to add, edit and remove groups
+          </li>
+      </ul>
+    </section>
+  <section>
+      <h4>Processors Controller</h4>
+      <ul>
+          <li>
+              <a href="/swagger/?urls.primaryName=processorsController">processorsController</a> - API endpoints for retrieving transformation images, managing transformation jobs and configurations
+          </li>
+      </ul>
+  </section>
+  <section>
+      <h4>Audit</h4>
+      <ul>
+          <li>
+              <a href="/swagger/?urls.primaryName=audit">audit</a> - API endpoints for retrieving audit events records
+          </li>
+      </ul>
+  </section>
+
+    <section>
+      <h4>Deprecated: Query/retrieve data</h4>
+      <p>
+        Deprecated. Use the "Retrieve and curate data" endpoints, which give the same results.
+      </p>
       <ul>
 
 
@@ -90,7 +189,10 @@
       </ul>
     </section>
     <section>
-      <h4>Import/curate data</h4>
+      <h4>Deprecated: Curate data</h4>
+      <p>
+        Deprecated. Use the "Retrieve and curate data" endpoints, which give the same results.
+      </p>
       <ul>
 
 
@@ -122,60 +224,10 @@
             <a href="/swagger/?urls.primaryName=flowCytometryCurator">flowCytometryCurator</a> - API endpoints to add, delete and update flow cytometry data and metadata
           </li>
           <li>
-            <a href="/swagger/?urls.primaryName=job">job</a> - API endpoints to run asynchronous jobs (import datasets, metadata e.t.c)
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=tasks">tasks</a> - API endpoints to work with asynchronous tasks
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=manageData">manageData</a> - API endpoints for managing data
-          </li>
-          <li>
               <a href="/swagger/?urls.primaryName=fileCurator">fileCurator</a> - API endpoints for managing files, attached to a study
           </li>
       </ul>
     </section>
-    <section>
-      <h4>Data sources</h4>
-      <ul>
-          <li>
-              <a href="/swagger/?urls.primaryName=templates">templates</a> - API endpoints to list metadata templates and retrieve a template with its fields
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=xrefsets">xrefsets</a> - Experimental API endpoints to create, delete, update and query cross-reference entries
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=referenceGenome">referenceGenome</a> - API endpoints to create, query and delete reference genomes
-          </li>
-      </ul>
-    </section>
-    <section>
-      <h4>Organisation administration</h4>
-      <ul>
-          <li>
-            <a href="/swagger/?urls.primaryName=scimUsers">scimUsers</a> - API endpoints to add, edit and remove users
-          </li>
-          <li>
-            <a href="/swagger/?urls.primaryName=scimGroups">scimGroups</a> - API endpoints to add, edit and remove groups
-          </li>
-      </ul>
-    </section>
-  <section>
-      <h4>Processors Controller</h4>
-      <ul>
-          <li>
-              <a href="/swagger/?urls.primaryName=processorsController">processorsController</a> - API endpoints for retrieving transformation images, managing transformation jobs and configurations
-          </li>
-      </ul>
-  </section>
-  <section>
-      <h4>Audit</h4>
-      <ul>
-          <li>
-              <a href="/swagger/?urls.primaryName=audit">audit</a> - API endpoints for retrieving audit events records
-          </li>
-      </ul>
-  </section>
 
   <section>
     <h4>Example scripts</h4>

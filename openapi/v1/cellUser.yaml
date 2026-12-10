@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `cell` API: `/api/v1/cells`. These endpoints give the same results.
+
     This swagger page describes the APIs for retrieving cells.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -20,6 +22,7 @@ tags:
 paths:
   /api/v1/as-user/cells/{id}:
     get:
+      deprecated: true
       operationId: getCellByIdAsUser
       parameters:
         - description: Unique cell identifier. Consists of a cell group accession and a cell barcode, separated by a hyphen, e.g. `GSF123456-AAACCTGAGCGCTCCA-1`.
@@ -45,7 +48,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: { }
-          description: Object with provided ID could not be found in ODM.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: { }
           description: "An internal server error occurred. This indicates an unexpected\
@@ -59,6 +62,7 @@ paths:
         - Cells as User
   /api/v1/as-user/cells/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size together with a `cursor` tag.
@@ -102,7 +106,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: { }
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: { }
           description: "An internal server error occurred. This indicates an unexpected\
