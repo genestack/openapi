@@ -87,8 +87,8 @@ paths:
           description: The run was started. The returned value is the run.
         "400":
           content: {}
-          description: The request names no dataset folder or a blank one, or an invalid bucket name, or no bucket
-            and none is configured.
+          description: The request names no bucket or a blank one, an invalid bucket name, or no dataset folder or
+            a blank one.
         "401":
           content: {}
           description: |-
@@ -170,7 +170,7 @@ paths:
     post:
       description: |-
         Queues a list-files step on a READY or RUNNING run, after the steps asked for before: the run's Pod lists
-        the files under a path of a bucket. Both are optional: the run's default bucket, the whole bucket.
+        the files under a path of a bucket. Both are optional: the run's bucket, the whole bucket.
       operationId: listFilesInHarmonisationRun
       parameters:
       - description: Id of the run.
@@ -196,7 +196,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, an invalid bucket name, or no bucket given and none configured.
+          description: The run id is not a number, an invalid bucket name, or no bucket given on a run started without one.
         "401":
           content: {}
           description: |-
@@ -343,7 +343,7 @@ paths:
         Queues an extract step on a READY run with no step queued or running: the run's Pod reads a folder of a
         bucket into tables, and sends what it read for review (`reviewKind` `extraction`, at `.../review`). The
         first extraction is queued by ODM on the folder the start named, once the Pod is ready; one asked for here
-        names the folder in `path`, and `bucket` defaults to the run's default bucket. Changes to an
+        names the folder in `path`, and `bucket` defaults to the run's bucket. Changes to an
         extraction name it in `feedback.attemptStepId`, which must be the latest successful extract step: the new
         attempt revises its reading plan with the comments, on the same bucket and path unless the request gives
         others. Once a transform step has succeeded, the run takes no more extract steps: to extract again, start a
@@ -373,7 +373,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, an invalid bucket name, no bucket given and none configured, no `path` for the first extraction, or feedback outside its limits.
+          description: The run id is not a number, an invalid bucket name, no bucket given on a run started without one, no `path` for the first extraction, or feedback outside its limits.
         "401":
           content: {}
           description: |-
@@ -979,12 +979,9 @@ components:
             Pod was ready`; on a READY run, why its first extract step could not be queued yet.
           readOnly: true
           type: string
-        defaultBucket:
-          description: The bucket a list-files step lists when it names none.
-          readOnly: true
-          type: string
         bucket:
-          description: The bucket of the run's dataset folder, as the start named it or the default bucket.
+          description: The bucket of the run's dataset folder, as the start named it. list-files steps and the
+            first extraction read it when they name none. Absent for runs started before runs named one.
           readOnly: true
           type: string
         path:
@@ -1018,7 +1015,8 @@ components:
         startedBy: curator@example.com
         createdAt: "2026-10-24T17:19:08Z"
         readyAt: "2026-10-24T17:19:11.204Z"
-        defaultBucket: odm
+        bucket: bio-test-data
+        path: harmonisation-demo/study-1
         connected: true
         steps:
         - id: list-files-1
@@ -1026,7 +1024,7 @@ components:
           status: SUCCEEDED
           startedAt: "2026-10-24T17:19:26.010Z"
           finishedAt: "2026-10-24T17:19:26.412Z"
-          bucket: odm
+          bucket: bio-test-data
           path: harmonisation-demo/study-1
           files:
           - key: harmonisation-demo/study-1/study.tsv
@@ -1160,7 +1158,7 @@ components:
         id: list-files-1
         action: list-files
         status: PENDING
-        bucket: odm
+        bucket: bio-test-data
         path: harmonisation-demo/study-1
     HarmonisationFile:
       description: A file a list-files step found under its path.
@@ -1205,21 +1203,23 @@ components:
       description: A new run, on the dataset folder it harmonises.
       properties:
         bucket:
-          description: Bucket of the folder; the run's default bucket when absent.
+          description: Bucket of the folder. Not blank.
           type: string
         path:
           description: The dataset folder within the bucket. Not blank.
           type: string
       required:
+      - bucket
       - path
       type: object
       example:
+        bucket: bio-test-data
         path: harmonisation-demo/study-1
     HarmonisationListFilesRequest:
       description: A list-files step. Both fields are optional.
       properties:
         bucket:
-          description: Bucket to list; the run's default bucket when absent.
+          description: Bucket to list; the run's bucket when absent.
           type: string
         path:
           description: Folder within the bucket; the whole bucket when absent.
@@ -1232,8 +1232,8 @@ components:
         `feedback`.
       properties:
         bucket:
-          description: Bucket to read; the run's default bucket for the first extraction, and the revised
-            attempt's bucket for changes, when absent.
+          description: Bucket to read; the run's bucket for the first extraction, and the revised attempt's
+            bucket for changes, when absent.
           type: string
         path:
           description: Folder within the bucket. Required for the first extraction; the revised attempt's path for
