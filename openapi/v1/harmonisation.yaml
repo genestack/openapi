@@ -591,6 +591,69 @@ paths:
       tags:
       - Harmonisation
       summary: Retrieve the review payload of a Harmonise run's step.
+  /api/v1/harmonisation/runs/{id}/steps/{stepId}/entity-schema:
+    get:
+      description: |-
+        Returns the entity schema page of an extract step: `payload.entity_schema.html` of its extraction review
+        payload, a self-contained HTML page that draws the dataset's entities and the id links between them, with
+        inline script and CSS and no network access. It is served with a Content-Security-Policy of its own
+        (`sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';
+        img-src data:`) and `X-Content-Type-Options: nosniff`, so the UI loads it by URL in an iframe. It never
+        changes once the step has its review payload. Same access as `.../steps/{stepId}/review`.
+      operationId: getHarmonisationRunStepEntitySchema
+      parameters:
+      - description: Id of the run.
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          minimum: 1
+          type: integer
+      - description: Id of an extract step, e.g. `extract-1`.
+        in: path
+        name: stepId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            text/html:
+              schema:
+                type: string
+          description: The request was successful. The returned value is the page, in UTF-8.
+        "400":
+          content: {}
+          description: The run id is not a number.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users are allowed to access this API.
+        "404":
+          content: {}
+          description: No run with this id, or not one the user started; no step with this id in it; the step has
+            no review payload, or its payload is not an extraction; or the extraction has no `entity_schema`, or its
+            `html` is empty or null.
+        "503":
+          content: {}
+          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
+            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - Harmonisation
+      summary: Retrieve the entity schema page of a Harmonise run's extract step.
   /api/v1/harmonisation/runs/{id}/finish:
     post:
       description: |-
@@ -1001,6 +1064,8 @@ components:
             $ref: "#/components/schemas/HarmonisationRunStep"
           readOnly: true
           type: array
+        study:
+          $ref: "#/components/schemas/HarmonisationRunStudy"
       required:
       - id
       - status
@@ -1030,6 +1095,40 @@ components:
           - key: harmonisation-demo/study-1/study.tsv
             size: 191
             lastModified: "2026-10-24T17:16:03Z"
+    HarmonisationRunStudy:
+      description: |-
+        The study the run harmonises, as ODM read it from a review payload when it arrived: from the latest
+        transformation's package once a transform step sent one, else from the latest extraction's entity schema.
+        Absent until an extract step sent an entity schema with a title, and on runs read before ODM kept it.
+      properties:
+        title:
+          description: |-
+            The study's `Study Title` in the transformation's package, or the entity schema's title;
+            `Untitled study` when the package gives none.
+          readOnly: true
+          type: string
+        tags:
+          description: |-
+            What ODM knows of the study, those it has, in this order. From a transformation: the assay (`Assay Type`
+            of libraries, preparations or samples), the species (`Species` of samples), the diseases of the samples
+            (`A vs B`, at most three, then how many others), and the source (`Study Source` and `Study Source ID`).
+            From an extraction: the entity schema's accession, then the ODM Data Class of each of its measurements,
+            each once, in the schema's order.
+          items:
+            type: string
+          readOnly: true
+          type: array
+      required:
+      - title
+      - tags
+      type: object
+      example:
+        title: Transcriptomic profiling of psoriatic skin
+        tags:
+        - RNA-Seq
+        - Homo sapiens
+        - psoriasis vs healthy
+        - GEO GSE127696
     HarmonisationRunStep:
       description: A step that applications sent the run's Pod, or will, in the order the Curator asked for them.
       properties:
