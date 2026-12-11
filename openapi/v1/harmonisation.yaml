@@ -87,8 +87,8 @@ paths:
           description: The run was started. The returned value is the run.
         "400":
           content: {}
-          description: The request names no dataset folder or a blank one, or an invalid bucket name, or no bucket
-            and none is configured.
+          description: The request names no bucket or a blank one, an invalid bucket name, or no dataset folder or
+            a blank one.
         "401":
           content: {}
           description: |-
@@ -170,7 +170,7 @@ paths:
     post:
       description: |-
         Queues a list-files step on a READY or RUNNING run, after the steps asked for before: the run's Pod lists
-        the files under a path of a bucket. Both are optional: the run's default bucket, the whole bucket.
+        the files under a path of a bucket. Both are optional: the run's bucket, the whole bucket.
       operationId: listFilesInHarmonisationRun
       parameters:
       - description: Id of the run.
@@ -196,7 +196,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, an invalid bucket name, or no bucket given and none configured.
+          description: The run id is not a number, an invalid bucket name, or no bucket given on a run started without one.
         "401":
           content: {}
           description: |-
@@ -343,7 +343,7 @@ paths:
         Queues an extract step on a READY run with no step queued or running: the run's Pod reads a folder of a
         bucket into tables, and sends what it read for review (`reviewKind` `extraction`, at `.../review`). The
         first extraction is queued by ODM on the folder the start named, once the Pod is ready; one asked for here
-        names the folder in `path`, and `bucket` defaults to the run's default bucket. Changes to an
+        names the folder in `path`, and `bucket` defaults to the run's bucket. Changes to an
         extraction name it in `feedback.attemptStepId`, which must be the latest successful extract step: the new
         attempt revises its reading plan with the comments, on the same bucket and path unless the request gives
         others. Once a transform step has succeeded, the run takes no more extract steps: to extract again, start a
@@ -373,7 +373,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, an invalid bucket name, no bucket given and none configured, no `path` for the first extraction, or feedback outside its limits.
+          description: The run id is not a number, an invalid bucket name, no bucket given on a run started without one, no `path` for the first extraction, or feedback outside its limits.
         "401":
           content: {}
           description: |-
@@ -478,9 +478,8 @@ paths:
     post:
       description: |-
         Queues an export step on a READY run with no step queued or running, approving its latest successful
-        transformation: the run's Pod writes the Package to the run's default bucket under
-        `harmonisation/runs/<run id>/<step id>/`, and imports its study and samples into ODM as the user, linked. The
-        step's `upload` says what was imported and where the Package is. After a successful export the run takes no
+        transformation: the run's Pod uploads the study and samples of the Package that transformation wrote to
+        ODM's multipart imports as the user, and links them. The step's `upload` says what was imported. After a successful export the run takes no
         more pipeline steps. ODM then finishes the run itself, as `.../finish` does, without a call to it: the run is
         FINISHING until its Pod has shut down, then FINISHED.
       operationId: exportHarmonisationRun
@@ -502,7 +501,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, or the run has no default bucket.
+          description: The run id is not a number.
         "401":
           content: {}
           description: |-
@@ -655,6 +654,68 @@ paths:
       tags:
       - Harmonisation
       summary: Retrieve the entity schema page of a Harmonise run's extract step.
+  /api/v1/harmonisation/runs/{id}/files/{fileId}:
+    get:
+      description: |-
+        Downloads a file a step of the run stored in ODM's internal storage, one of its steps' `storedFiles`: an
+        extract step's input file, or a file of a transform step's Package. Served as an attachment named after the
+        path's last segment. Works once the run is over too: ODM keeps the files. Same access as `.../runs/{id}`.
+      operationId: downloadHarmonisationRunFile
+      parameters:
+      - description: Id of the run.
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          minimum: 1
+          type: integer
+      - description: The file's number in the run, the `fileId` of one of the run's `storedFiles`.
+        in: path
+        name: fileId
+        required: true
+        schema:
+          format: int64
+          minimum: 1
+          type: integer
+      responses:
+        "200":
+          content:
+            application/octet-stream:
+              schema:
+                format: binary
+                type: string
+          description: The request was successful. The returned value is the file's content.
+        "400":
+          content: {}
+          description: The run id or the file id is not a number.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users are allowed to access this API.
+        "404":
+          content: {}
+          description: No run with this id, or not one the user started; no step of the run stored a file of
+            this number; or the storage service no longer has the file.
+        "503":
+          content: {}
+          description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the file,
+            cannot be reached; try again.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - Harmonisation
+      summary: Download a file a Harmonise run stored.
   /api/v1/harmonisation/runs/{id}/finish:
     post:
       description: |-
@@ -1043,12 +1104,9 @@ components:
             Pod was ready`; on a READY run, why its first extract step could not be queued yet.
           readOnly: true
           type: string
-        defaultBucket:
-          description: The bucket a list-files step lists when it names none.
-          readOnly: true
-          type: string
         bucket:
-          description: The bucket of the run's dataset folder, as the start named it or the default bucket.
+          description: The bucket of the run's dataset folder, as the start named it. list-files steps and the
+            first extraction read it when they name none. Absent for runs started before runs named one.
           readOnly: true
           type: string
         path:
@@ -1084,7 +1142,8 @@ components:
         startedBy: curator@example.com
         createdAt: "2026-10-24T17:19:08Z"
         readyAt: "2026-10-24T17:19:11.204Z"
-        defaultBucket: odm
+        bucket: bio-test-data
+        path: harmonisation-demo/study-1
         connected: true
         steps:
         - id: list-files-1
@@ -1092,7 +1151,7 @@ components:
           status: SUCCEEDED
           startedAt: "2026-10-24T17:19:26.010Z"
           finishedAt: "2026-10-24T17:19:26.412Z"
-          bucket: odm
+          bucket: bio-test-data
           path: harmonisation-demo/study-1
           files:
           - key: harmonisation-demo/study-1/study.tsv
@@ -1203,6 +1262,16 @@ components:
             $ref: "#/components/schemas/HarmonisationFile"
           readOnly: true
           type: array
+        storedFiles:
+          description: |-
+            The files an extract or a transform step stored in ODM's internal storage, which outlive the run's
+            Pod: an extract step's input files, every file of its folder as the run read it, and a transform
+            step's Package. Each downloads at `.../runs/{id}/files/{fileId}`. Empty until the step stored any;
+            absent for other steps and in run lists.
+          items:
+            $ref: "#/components/schemas/HarmonisationStoredFile"
+          readOnly: true
+          type: array
         keys:
           description: The keys an upload-to-odm step uploads.
           items:
@@ -1260,7 +1329,7 @@ components:
         id: list-files-1
         action: list-files
         status: PENDING
-        bucket: odm
+        bucket: bio-test-data
         path: harmonisation-demo/study-1
     HarmonisationFile:
       description: A file a list-files step found under its path.
@@ -1282,6 +1351,31 @@ components:
       - size
       - lastModified
       type: object
+    HarmonisationStoredFile:
+      description: A file a step stored in ODM's internal storage.
+      properties:
+        path:
+          description: The file's path, `/`-separated. An input file's key relative to the folder the extract
+            step read; a Package file's path within the Package, e.g. `study.tsv`.
+          readOnly: true
+          type: string
+        fileId:
+          description: The file's number in the run, for `.../runs/{id}/files/{fileId}`. The run numbers its files 1,
+            2, 3, … in the order its steps stored them, and a file stored again keeps its number. It is not the
+            file's id in ODM's storage, which the API does not show.
+          format: int64
+          readOnly: true
+          type: integer
+        size:
+          description: Size in bytes.
+          format: int64
+          readOnly: true
+          type: integer
+      required:
+      - path
+      - fileId
+      - size
+      type: object
     HarmonisationOdmUpload:
       description: What an upload-to-odm or an export step imported into ODM, once it has.
       properties:
@@ -1297,16 +1391,6 @@ components:
             type: string
           readOnly: true
           type: array
-        packageBucket:
-          description: The bucket an export step wrote its Package to.
-          readOnly: true
-          type: string
-        packageKeys:
-          description: Every key an export step wrote its Package's files to.
-          items:
-            type: string
-          readOnly: true
-          type: array
       required:
       - studyAccession
       - sampleGroupAccession
@@ -1315,21 +1399,23 @@ components:
       description: A new run, on the dataset folder it harmonises.
       properties:
         bucket:
-          description: Bucket of the folder; the run's default bucket when absent.
+          description: Bucket of the folder. Not blank.
           type: string
         path:
           description: The dataset folder within the bucket. Not blank.
           type: string
       required:
+      - bucket
       - path
       type: object
       example:
+        bucket: bio-test-data
         path: harmonisation-demo/study-1
     HarmonisationListFilesRequest:
       description: A list-files step. Both fields are optional.
       properties:
         bucket:
-          description: Bucket to list; the run's default bucket when absent.
+          description: Bucket to list; the run's bucket when absent.
           type: string
         path:
           description: Folder within the bucket; the whole bucket when absent.
@@ -1342,8 +1428,8 @@ components:
         `feedback`.
       properties:
         bucket:
-          description: Bucket to read; the run's default bucket for the first extraction, and the revised
-            attempt's bucket for changes, when absent.
+          description: Bucket to read; the run's bucket for the first extraction, and the revised attempt's
+            bucket for changes, when absent.
           type: string
         path:
           description: Folder within the bucket. Required for the first extraction; the revised attempt's path for
