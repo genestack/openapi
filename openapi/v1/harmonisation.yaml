@@ -670,7 +670,7 @@ paths:
           format: int64
           minimum: 1
           type: integer
-      - description: Id of the file, the `fileId` of one of the run's `storedFiles`.
+      - description: The file's number in the run, the `fileId` of one of the run's `storedFiles`.
         in: path
         name: fileId
         required: true
@@ -699,8 +699,8 @@ paths:
           description: Only curator users are allowed to access this API.
         "404":
           content: {}
-          description: No run with this id, or not one the user started; no step of the run stored a file with
-            this id; or the storage service no longer has the file.
+          description: No run with this id, or not one the user started; no step of the run stored a file of
+            this number; or the storage service no longer has the file.
         "503":
           content: {}
           description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the file,
@@ -1360,7 +1360,9 @@ components:
           readOnly: true
           type: string
         fileId:
-          description: The file's id in ODM's storage, for `.../runs/{id}/files/{fileId}`.
+          description: The file's number in the run, for `.../runs/{id}/files/{fileId}`. The run numbers its files 1,
+            2, 3, … in the order its steps stored them, and a file stored again keeps its number. It is not the
+            file's id in ODM's storage, which the API does not show.
           format: int64
           readOnly: true
           type: integer
