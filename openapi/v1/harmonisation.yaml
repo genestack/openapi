@@ -478,8 +478,8 @@ paths:
     post:
       description: |-
         Queues an export step on a READY run with no step queued or running, approving its latest successful
-        transformation: the run's Pod builds the Package and uploads its study and samples to ODM's multipart
-        imports as the user, linked. The step's `upload` says what was imported. After a successful export the run takes no
+        transformation: the run's Pod uploads the study and samples of the Package that transformation wrote to
+        ODM's multipart imports as the user, and links them. The step's `upload` says what was imported. After a successful export the run takes no
         more pipeline steps. ODM then finishes the run itself, as `.../finish` does, without a call to it: the run is
         FINISHING until its Pod has shut down, then FINISHED.
       operationId: exportHarmonisationRun
@@ -704,7 +704,7 @@ paths:
         "503":
           content: {}
           description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the file,
-            cannot be reached or refused the request; try again.
+            cannot be reached; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
