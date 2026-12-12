@@ -578,8 +578,8 @@ paths:
           description: No run with this id, or not one the user started; no step with this id in it; or the step has no review payload.
         "503":
           content: {}
-          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request; try
+            again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -641,8 +641,8 @@ paths:
             `html` is empty or null.
         "503":
           content: {}
-          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request; try
+            again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -794,6 +794,10 @@ paths:
         "403":
           content: {}
           description: Only curator users and Harmonisation Administrators are allowed to access this API.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -837,6 +841,10 @@ paths:
         "409":
           content: {}
           description: A provider with this id exists already.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -888,6 +896,10 @@ paths:
         "404":
           content: {}
           description: No provider with this id.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -927,6 +939,10 @@ paths:
         "404":
           content: {}
           description: No provider with this id.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -961,6 +977,10 @@ paths:
         "404":
           content: {}
           description: The user has no LLM credentials saved.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -1003,6 +1023,10 @@ paths:
         "403":
           content: {}
           description: Only curator users are allowed to access this API.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -1034,6 +1058,10 @@ paths:
         "404":
           content: {}
           description: The user has no LLM credentials saved.
+        "503":
+          content: {}
+          description: ClickHouse, where the LLM providers and credentials are kept, cannot be reached or
+            refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
