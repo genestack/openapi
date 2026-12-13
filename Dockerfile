@@ -139,7 +139,8 @@ RUN apk add bash --no-cache && \
 # Swagger UI's own stylesheets.
 RUN sed -i 's#<link rel="stylesheet" type="text/css" href="index.css" />#&\n    <link rel="stylesheet" type="text/css" href="./odm-fonts/odm-fonts.css" />#' \
         /usr/share/nginx/html/index.html && \
-    grep -q 'odm-fonts/odm-fonts.css' /usr/share/nginx/html/index.html
+    grep -qx '    <link rel="stylesheet" type="text/css" href="./odm-fonts/odm-fonts.css" />' \
+        /usr/share/nginx/html/index.html
 
 # The helper page loads the specs through a relative path.
 RUN ln -s /usr/share/nginx/html/yaml /usr/share/nginx/html/helper/yaml

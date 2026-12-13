@@ -2,7 +2,9 @@
  * The API page uses ODM's font, IBM Plex Sans, served from this image so it
  * works without internet access. Its licence is OFL.txt beside this file. The
  * selectors are those that swagger-ui.css (v5.35.1) gives a sans-serif font;
- * monospace code stays as it is.
+ * monospace code stays as it is. renovate.json leaves Swagger UI updates to a
+ * person, who checks this list against the new swagger-ui.css. The weights are
+ * the ones ODM's web UI loads: 400, 500 and 700, upright and italic.
  */
 @font-face {
     font-family: "IBM Plex Sans";
@@ -26,6 +28,30 @@
     font-weight: 700;
     font-display: swap;
     src: url("./IBMPlexSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./IBMPlexSans-Italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+    src: url("./IBMPlexSans-MediumItalic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./IBMPlexSans-BoldItalic.woff2") format("woff2");
 }
 
 body,

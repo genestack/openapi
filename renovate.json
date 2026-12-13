@@ -22,10 +22,17 @@
       "automerge": true
     },
     {
-      "description": "Every minor and patch update in one PR, from renovate/all-minor-patch, a branch name every ODM repo shares: TeamCity's gate builds that name in each repo that has it, so one gate run tests the updates of all of them. Keep it the last rule: a later groupName would take updates out of it",
+      "description": "Every minor and patch update in one PR, from renovate/all-minor-patch, a branch name every ODM repo shares: TeamCity's gate builds that name in each repo that has it, so one gate run tests the updates of all of them. Keep it after every rule but those that take a package out of it on purpose: a later groupName takes updates out of it",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Swagger UI updates need a person, so they leave the automerged group: odm-fonts.css lists swagger-ui.css's sans-serif selectors for one version, and a changed list would leave text in the old font with no failing build. After the group and automerge rules, so it overrides them",
+      "matchPackageNames": ["swaggerapi/swagger-ui"],
+      "automerge": false,
+      "groupName": "swagger-ui",
+      "groupSlug": "swagger-ui"
     }
   ]
 }
