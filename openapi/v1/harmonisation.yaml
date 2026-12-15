@@ -265,7 +265,8 @@ paths:
           description: No run with this id, or not one the user started.
         "409":
           content: {}
-          description: The run cannot take a step, or no listing has found any files yet.
+          description: The run cannot take a step, no listing has found any files yet, or the latest listing's keys
+            come to more than one step carries to the run's Pod, 4 MiB.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
@@ -1134,12 +1135,12 @@ components:
           type: string
         bucket:
           description: The bucket of the run's dataset folder, as the start named it. list-files steps and the
-            first extraction read it when they name none. Absent for runs started before runs named one.
+            first extraction read it when they name none.
           readOnly: true
           type: string
         path:
-          description: The run's dataset folder within `bucket`, as the start named it. Its first extract step
-            reads it, queued by ODM once the Pod is ready.
+          description: The run's dataset folder within `bucket`, as the start named it, without leading or trailing
+            slashes. Its first extract step reads it, queued by ODM once the Pod is ready.
           readOnly: true
           type: string
         connected:
@@ -1161,6 +1162,8 @@ components:
       - status
       - startedBy
       - createdAt
+      - bucket
+      - path
       - connected
       - steps
       type: object
@@ -1189,7 +1192,7 @@ components:
       description: |-
         The study the run harmonises, as ODM read it from a review payload when it arrived: from the latest
         transformation's package once a transform step sent one, else from the latest extraction's entity schema.
-        Absent until an extract step sent an entity schema with a title, and on runs read before ODM kept it.
+        Absent until an extract step sent an entity schema with a title.
       properties:
         title:
           description: |-
