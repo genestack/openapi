@@ -9,8 +9,6 @@
 #
 #   swagger               the image CI publishes and compose runs
 #   python-client-upload  the Python client's sdist, uploaded with twine
-#   python-client-dist    the Python client's sdist alone, which compose builds odm-sdk and
-#                         init against, instead of a published odm-api
 #   r-client-upload       the R client's R CMD build tarball, uploaded with curl
 #   test                  tox run-parallel on the Python client, R CMD check on the R one
 #
@@ -56,11 +54,6 @@ COPY --from=build /app/generated/python generated/python
 WORKDIR /app/generated/python
 
 RUN python3 setup.py sdist
-
-# The sdist alone, as a directory to install odm-api from: compose's odm-api-dist.
-FROM scratch AS python-client-dist
-
-COPY --from=python-client /app/generated/python/dist/ /
 
 FROM python-client AS python-client-upload
 
