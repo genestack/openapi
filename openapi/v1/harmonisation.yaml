@@ -65,10 +65,11 @@ paths:
       summary: List the user's Harmonise runs.
     post:
       description: |-
-        Starts a run for the user: an API token of theirs named `Harmonise-<run id>`, and the run's Pod, which
-        calls ODM with that token. The run is PENDING until its Pod has connected and reported ready. Its token is
-        deleted once the run is over. The run takes the user's LLM credentials as they are now and keeps them to
-        its end: credentials saved later apply to the runs started after. The request names the dataset folder
+        Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
+        Pod has reported ready. The user needs usable LLM credentials to start it, and each step that calls the LLM
+        takes them as they are when it starts: credentials saved later apply to the next such step. For each
+        upload-to-odm or export step it starts, ODM issues an API token of the user's, named after the run, which
+        the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
         the run harmonises: once the Pod reports ready, ODM queues the run's first extract step on that folder
         itself, with no call to `.../extract`.
       operationId: startHarmonisationRun
@@ -214,7 +215,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -270,7 +271,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -287,8 +288,8 @@ paths:
       description: |-
         Queues a check-llm step on a READY or RUNNING run, after the steps asked for before: the run's Pod checks
         its LLM credentials with one request that costs no tokens, the provider's lookup of the model. The step
-        SUCCEEDED, or FAILED with a `failure` that names the cause. The run keeps the credentials it started with,
-        so credentials saved since apply to the next run, not this one.
+        SUCCEEDED, or FAILED with a `failure` that names the cause. It checks the credentials the user has saved
+        when the step starts.
       operationId: checkHarmonisationRunLlm
       parameters:
       - description: Id of the run.
@@ -326,7 +327,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -390,12 +391,12 @@ paths:
           content: {}
           description: |-
             The run cannot take this step: it is not READY, or has a step queued or running; an extraction succeeded
-            already and the request has no `feedback`; a transform step succeeded already; or `feedback.attemptStepId` is
-            not the latest successful extract step.
+            already and the request has no `feedback`; a transform step succeeded already; `feedback.attemptStepId` is
+            not the latest successful extract step; or its Pod took another step meanwhile and did not start this one, so ask again.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -458,12 +459,12 @@ paths:
           content: {}
           description: |-
             The run cannot take this step: it is not READY, or has a step queued or running; no extraction has succeeded;
-            a transformation succeeded already and the request has no `feedback`; an export step succeeded already; or
-            `feedback.attemptStepId` is not the latest successful transform step.
+            a transformation succeeded already and the request has no `feedback`; an export step succeeded already;
+            `feedback.attemptStepId` is not the latest successful transform step; or its Pod took another step meanwhile and did not start this one, so ask again.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -518,11 +519,11 @@ paths:
           content: {}
           description: |-
             The run cannot take this step: it is not READY, or has a step queued or running; no transformation has
-            succeeded; or an export succeeded already.
+            succeeded; an export succeeded already; or its Pod took another step meanwhile and did not start this one, so ask again.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -720,11 +721,10 @@ paths:
   /api/v1/harmonisation/runs/{id}/finish:
     post:
       description: |-
-        Finishes a run the user started: it shuts down after the step in progress, the steps not sent yet are
-        skipped, and its Pod is deleted once its process has exited. The run is FINISHING until then, then FINISHED.
-        A run whose Pod never connected gets no shutdown step: its Pod is deleted at once, and the run is FINISHED,
-        with the reason `Finished before its Pod was ready`. One whose Pod connected but is not ready yet shuts down
-        once it is. Finishing a run again, or a run that is over, returns it unchanged. A run has no cancel: a step in
+        Finishes a run the user started: it shuts down after the step in progress, the steps not started yet are
+        skipped, and its Pod is deleted once it has answered its shutdown step. The run is FINISHING until then, then
+        FINISHED. A run whose Pod has not reported ready gets no shutdown step: its Pod is deleted at once, and the
+        run is FINISHED, with the reason `Finished before its Pod was ready`. Finishing a run again, or a run that is over, returns it unchanged. A run has no cancel: a step in
         progress runs to its end. The Pod's deadline, which bounds the whole run once its Pod runs, also ends a step,
         or a shutdown, that never does: the run is then FAILED.
       operationId: finishHarmonisationRun
@@ -761,7 +761,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request. Or applications restarted and has not read the run back yet; try again.
+            be reached or refused the request.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -996,8 +996,8 @@ paths:
     put:
       description: |-
         Saves the user's LLM credentials, replacing any saved before. The provider and model must be ones a
-        Harmonisation Administrator set up. Saving makes no call to the provider: a run's check-llm step does. Runs
-        already started keep the credentials they started with.
+        Harmonisation Administrator set up. Saving makes no call to the provider: a run's check-llm step does. Open
+        runs take them for their next step that calls the LLM.
       operationId: saveHarmonisationLlmCredentials
       requestBody:
         content:
@@ -1041,8 +1041,9 @@ paths:
       summary: Save the user's LLM credentials.
     delete:
       description: |-
-        Deletes the user's LLM credentials. Runs already started keep the credentials they started with; the user
-        cannot start another until they save new ones.
+        Deletes the user's LLM credentials. An open run's next check-llm or transform step then fails with
+        LLM_KEY_MISSING, and its next extract plans by file names only; the user cannot start another run until
+        they save new ones.
       operationId: deleteHarmonisationLlmCredentials
       responses:
         "204":
@@ -1078,11 +1079,9 @@ components:
   schemas:
     HarmonisationRun:
       description: |-
-        A Harmonise run: a Pod that applications started for the Curator, steered over its stream one step at a
-        time. Its record is kept in ClickHouse for good, and reads the same once the run is over and its Pod is gone.
-        A run that was open when applications restarted resumes once its Pod reconnects, with its Pod and its token.
-        One whose Pod had not reported ready, unless it was finished already, or does not reconnect within 15 minutes,
-        is FAILED, and its Pod deleted.
+        A Harmonise run: a Pod that applications started for the Curator, and steers one step at a time with calls
+        to it, from any of its replicas. Its record is kept in ClickHouse for good, and reads the same once the run is
+        over and its Pod is gone. A restart of applications does not affect it.
       properties:
         id:
           description: Id of the run, numbered 1, 2, 3, ... in the order runs start, where a start that failed may
@@ -1092,12 +1091,11 @@ components:
           type: integer
         status:
           description: |-
-            PENDING until the run's Pod has connected and reported ready; READY to take a step, RUNNING while it
-            takes one; FINISHING once the Curator finished it, or ODM did after a successful export, until its Pod has
-            shut down; then FINISHED. FAILED when
-            its Pod died, went or ran past its deadline before it shut down, its shutdown step failed, or applications
-            restarted before its Pod was ready, or its Pod did not reconnect within 15 minutes of a restart. FINISHED
-            and FAILED are final.
+            PENDING until the run's Pod has reported ready; READY to take a step, RUNNING while it has one running or queued;
+            FINISHING once the Curator finished it, or ODM did after a successful export, until its Pod has shut down;
+            then FINISHED. FAILED when its Pod could not be created, died, went or ran past its deadline before it shut
+            down, or reported what run_control.proto does not allow, or its shutdown step failed. FINISHED and FAILED
+            are final.
           enum:
           - PENDING
           - READY
@@ -1130,7 +1128,7 @@ components:
           type: integer
         reason:
           description: Why the run waits, failed or ended as it did, e.g. `ErrImagePull` or `Finished before its
-            Pod was ready`; on a READY run, why its first extract step could not be queued yet.
+            Pod was ready`.
           readOnly: true
           type: string
         bucket:
@@ -1144,12 +1142,11 @@ components:
           readOnly: true
           type: string
         connected:
-          description: Whether the run's Pod has its stream open now; false once the run is over, and after an
-            applications restart until the Pod has reconnected.
+          description: Whether the run's Pod is running now, in Kubernetes; false once the run is over.
           readOnly: true
           type: boolean
         steps:
-          description: The steps the Curator asked for, in order; the shutdown step last once a run whose Pod connected is finished.
+          description: The steps the Curator asked for, in order; the shutdown step last once a run whose Pod reported ready is finished.
             In run lists, without the files each listing found and without the Curator's feedback.
           items:
             $ref: "#/components/schemas/HarmonisationRunStep"
@@ -1223,12 +1220,15 @@ components:
         - psoriasis vs healthy
         - GEO GSE127696
     HarmonisationRunStep:
-      description: A step that applications sent the run's Pod, or will, in the order the Curator asked for them.
+      description: A step that applications started on the run's Pod, or will, in the order the Curator asked for
+        them.
       properties:
         id:
           description: Unique within the run, `list-files-1`, `list-files-2`, ..., `upload-to-odm-1`, ...,
             `check-llm-1`, ..., `extract-1`, ..., `transform-1`, ..., `export-1`, ..., and `shutdown`, which ends
-            every run finished after its Pod connected.
+            every run finished after its Pod reported ready. Each action counts on its own, and a number can be
+            missing, taken by a request that was refused. `extract-1` is the extraction ODM queues itself; a
+            Curator's extract steps are `extract-2` on.
           readOnly: true
           type: string
         action:
@@ -1244,7 +1244,7 @@ components:
           type: string
         status:
           description: PENDING and RUNNING are not final. FAILED also when the run's Pod failed while the step was
-            sent to it, started or not. SKIPPED never ran, as the run was finished, or failed, before its turn.
+            running. SKIPPED never ran, as the run was finished, or failed, before its turn.
           enum:
           - PENDING
           - RUNNING
@@ -1268,10 +1268,11 @@ components:
         failure:
           description: |-
             The cause of a failed step that called the LLM, where the run's Pod can tell it; absent otherwise.
-            LLM_KEY_MISSING: the run's Curator had no usable credentials when it started. LLM_KEY_REJECTED: the
+            LLM_KEY_MISSING: the run's Curator had no usable credentials when the step started. LLM_KEY_REJECTED: the
             provider refused the key. LLM_MODEL_UNAVAILABLE: the provider does not know the model, or the key may
             not use it. LLM_UNREACHABLE: no answer from the provider. LLM_API_UNSUPPORTED: the step needs an API
-            the provider does not speak, as transform needs OPENAI. A key saved since applies to the next run.
+            the provider does not speak, as transform needs OPENAI. A key saved since applies to the next step that
+            calls the LLM.
           enum:
           - LLM_KEY_MISSING
           - LLM_KEY_REJECTED
