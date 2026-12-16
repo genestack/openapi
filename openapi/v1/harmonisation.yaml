@@ -233,6 +233,8 @@ paths:
         Queues an upload-to-odm step on a READY run with no step queued or running: the run's Pod imports the files of its latest
         successful listing into ODM as a study, as the user. The listing must hold `study.tsv` and `samples.tsv`;
         every `*.gct` is imported as expression data of those samples, with `<name>_metadata.tsv` as its metadata.
+        If the run's Pod has not started the step 30 seconds after the request, as the request failed before
+        starting it, the step is withdrawn: ask again.
       operationId: uploadHarmonisationRunToOdm
       parameters:
       - description: Id of the run.
@@ -485,7 +487,8 @@ paths:
         transformation: the run's Pod uploads the study and samples of the Package that transformation wrote to
         ODM's multipart imports as the user, and links them. The step's `upload` says what was imported. After a successful export the run takes no
         more pipeline steps. ODM then finishes the run itself, as `.../finish` does, without a call to it: the run is
-        FINISHING until its Pod has shut down, then FINISHED.
+        FINISHING until its Pod has shut down, then FINISHED. If the run's Pod has not started the step 30 seconds
+        after the request, as the request failed before starting it, the step is withdrawn: ask again.
       operationId: exportHarmonisationRun
       parameters:
       - description: Id of the run.
