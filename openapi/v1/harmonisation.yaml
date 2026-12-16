@@ -68,8 +68,8 @@ paths:
         Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
         Pod has reported ready. The user needs usable LLM credentials to start it, and each step that calls the LLM
         takes them as they are when it starts: credentials saved later apply to the next such step. For each
-        upload-to-odm or export step it starts, ODM issues an API token of the user's, named after the run, which
-        the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
+        upload-to-odm or export step, ODM issues an API token of the user's in the request that asks for it, named
+        after the run and the step, which the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
         the run harmonises: once the Pod reports ready, ODM queues the run's first extract step on that folder
         itself, with no call to `.../extract`.
       operationId: startHarmonisationRun
@@ -230,7 +230,7 @@ paths:
   /api/v1/harmonisation/runs/{id}/upload:
     post:
       description: |-
-        Queues an upload-to-odm step on a READY or RUNNING run: the run's Pod imports the files of its latest
+        Queues an upload-to-odm step on a READY run with no step queued or running: the run's Pod imports the files of its latest
         successful listing into ODM as a study, as the user. The listing must hold `study.tsv` and `samples.tsv`;
         every `*.gct` is imported as expression data of those samples, with `<name>_metadata.tsv` as its metadata.
       operationId: uploadHarmonisationRunToOdm
@@ -266,8 +266,10 @@ paths:
           description: No run with this id, or not one the user started.
         "409":
           content: {}
-          description: The run cannot take a step, no listing has found any files yet, or the latest listing's keys
-            come to more than one step carries to the run's Pod, 4 MiB.
+          description: |-
+            The run cannot take this step: it is not READY, or has a step queued or running; no listing has found any
+            files yet; the latest listing's keys come to more than one step carries to the run's Pod, 4 MiB; or its
+            Pod took another step meanwhile and did not start this one, so ask again.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
