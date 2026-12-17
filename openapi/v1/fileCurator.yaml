@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `file` API: `/api/v1/files`. These endpoints give the same results.
+
     This swagger page describes the APIs for retrieving files.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -20,6 +22,7 @@ tags:
 paths:
   /api/v1/as-curator/files/{id}/download:
     head:
+      deprecated: true
       description: |+
         Check if a file exists by its accession.
 
@@ -45,7 +48,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "406":
           content: {}
           description: File cannot be downloaded.
@@ -59,6 +62,7 @@ paths:
       tags:
         - Files as Curator
     get:
+      deprecated: true
       description: |+
         Download a file by its accession.
       operationId: getFileAsCurator
@@ -104,7 +108,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "406":
           content: {}
           description: File cannot be downloaded.
@@ -121,6 +125,7 @@ paths:
         - Files as Curator
   /api/v1/as-curator/files/{id}:
     get:
+      deprecated: true
       operationId: getFileMetadataByIdAsCurator
       parameters:
         - description: Unique identifier (accession) of the object.
@@ -153,7 +158,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: { }
-          description: Object with provided accession could not be found in ODM.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: { }
           description: "An internal server error occurred. This indicates an unexpected\
@@ -167,6 +172,7 @@ paths:
         - Files as Curator
   /api/v1/as-curator/files:
     get:
+      deprecated: true
       operationId: getFilesMetadataAsCurator
       description: |-
         ## Metadata full-text queries
