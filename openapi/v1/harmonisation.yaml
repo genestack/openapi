@@ -70,7 +70,10 @@ paths:
         deleted once the run is over. The run takes the user's LLM credentials as they are now and keeps them to
         its end: credentials saved later apply to the runs started after. The request names the dataset folder
         the run harmonises: once the Pod reports ready, ODM queues the run's first extract step on that folder
-        itself, with no call to `.../extract`.
+        itself, with no call to `.../extract`. It may name the ODM metadata template the run harmonises to, one of
+        those `GET /api/v1/templates` lists; without one the run takes the organization's default template. The
+        run's Pod reads that template from ODM once, when it connects,
+        and keeps that copy to the run's end: a change to the template in ODM applies to the runs started after.
       operationId: startHarmonisationRun
       requestBody:
         content:
@@ -87,8 +90,9 @@ paths:
           description: The run was started. The returned value is the run.
         "400":
           content: {}
-          description: The request names no bucket or a blank one, an invalid bucket name, or no dataset folder or
-            a blank one.
+          description: The request names no bucket or a blank one, an invalid bucket name, no dataset folder or
+            a blank one, a blank template, or one that does not exist or the user cannot read, or no template
+            when the organization has no default template.
         "401":
           content: {}
           description: |-
@@ -411,10 +415,10 @@ paths:
     post:
       description: |-
         Queues a transform step on a READY run with no step queued or running: the run's Pod plans how the approved
-        extraction maps to a template, executes the plan and checks the result, and sends it for review (`reviewKind`
-        `transformation`). Without `feedback` it approves the latest successful extraction and needs `templateId`.
+        extraction maps to the run's template, executes the plan and checks the result, and sends it for review
+        (`reviewKind` `transformation`). Without `feedback` it approves the latest successful extraction.
         With `feedback` it revises the latest successful transform step, named in `feedback.attemptStepId`, on the same
-        extraction and template: its plan is made again with the comments, then executed and checked again. Needs an
+        extraction: its plan is made again with the comments, then executed and checked again. Needs an
         LLM provider with the OPENAI API: otherwise the step fails with `LLM_API_UNSUPPORTED`. Once an export step has
         succeeded, the run takes no more transform steps.
       operationId: transformInHarmonisationRun
@@ -442,7 +446,7 @@ paths:
           description: The step was queued. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, no `templateId` for the first transformation, or feedback outside its limits.
+          description: The run id is not a number, or feedback outside its limits.
         "401":
           content: {}
           description: |-
@@ -1143,6 +1147,15 @@ components:
             slashes. Its first extract step reads it, queued by ODM once the Pod is ready.
           readOnly: true
           type: string
+        templateId:
+          description: The ODM metadata template the run harmonises to (Genestack accession), the one the start
+            named, or the organization's default when it named none. Absent for runs started before runs had one.
+          readOnly: true
+          type: string
+        templateName:
+          description: The template's name when the run started. Absent for runs started before runs had one.
+          readOnly: true
+          type: string
         connected:
           description: Whether the run's Pod has its stream open now; false once the run is over, and after an
             applications restart until the Pod has reconnected.
@@ -1175,6 +1188,8 @@ components:
         readyAt: "2026-10-24T17:19:11.204Z"
         bucket: bio-test-data
         path: harmonisation-demo/study-1
+        templateId: GSF000123
+        templateName: Public studies template
         connected: true
         steps:
         - id: list-files-1
@@ -1311,10 +1326,6 @@ components:
           type: array
         upload:
           $ref: "#/components/schemas/HarmonisationOdmUpload"
-        templateId:
-          description: The template a transform step harmonises to, e.g. `public_studies`.
-          readOnly: true
-          type: string
         basedOn:
           description: The attempt a transform or an export step is built on, the one the Curator approved, e.g.
             `extract-2` for a transform, `transform-1` for an export.
@@ -1427,7 +1438,7 @@ components:
       - sampleGroupAccession
       type: object
     HarmonisationStartRequest:
-      description: A new run, on the dataset folder it harmonises.
+      description: A new run, on the dataset folder it harmonises and the template it harmonises to.
       properties:
         bucket:
           description: Bucket of the folder. Not blank.
@@ -1435,6 +1446,11 @@ components:
         path:
           description: The dataset folder within the bucket. Not blank.
           type: string
+        templateId:
+          description: The ODM metadata template to harmonise to (Genestack accession), one of those
+            `GET /api/v1/templates` lists. The organization's default template when absent. Not blank.
+          type: string
+          pattern: "GSF\\d+"
       required:
       - bucket
       - path
@@ -1442,6 +1458,7 @@ components:
       example:
         bucket: bio-test-data
         path: harmonisation-demo/study-1
+        templateId: GSF000123
     HarmonisationListFilesRequest:
       description: A list-files step. Both fields are optional.
       properties:
@@ -1472,17 +1489,13 @@ components:
       example:
         path: harmonisation-demo/study-1
     HarmonisationTransformRequest:
-      description: A transform step. The first transformation names `templateId`; changes to a transformation
-        give `feedback`, and keep its template.
+      description: A transform step, to the run's template. The first transformation has no body fields;
+        changes to a transformation give `feedback`.
       properties:
-        templateId:
-          description: The template to harmonise to. Required for the first transformation.
-          type: string
         feedback:
           $ref: "#/components/schemas/HarmonisationFeedback"
       type: object
-      example:
-        templateId: public_studies
+      example: {}
     HarmonisationFeedback:
       description: The Curator's request for changes to an attempt, which the step that carries it runs again.
       properties:
