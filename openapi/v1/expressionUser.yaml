@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `expression` API: `/api/v1/expressions`. These endpoints give the same results.
+
     This swagger page describes the expressionUser API endpoints for ODM. These are typically used to find and retrieve any tabular data (not only expression data) except Gene Variant or Flow Cytometry.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -20,6 +22,7 @@ tags:
 paths:
   /api/v1/as-user/expressions:
     get:
+      deprecated: true
       description: |+
         Retrieve all expression data and metadata objects that match a query.
 
@@ -123,14 +126,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -165,7 +169,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -179,6 +183,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/group:
     get:
+      deprecated: true
       description: |-
         Retrieve all group metadata objects that match a query.
 
@@ -243,14 +248,15 @@ paths:
         schema:
           type: boolean
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -297,7 +303,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -311,6 +317,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/group/by/run/{id}:
     get:
+      deprecated: true
       operationId: getExpressionGroupByRunAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -326,14 +333,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -356,7 +364,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -370,6 +378,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/group/{id}:
     get:
+      deprecated: true
       operationId: getExpressionGroupAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -385,14 +394,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -415,7 +425,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -429,6 +439,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/runs/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size together with a `cursor` tag. To retrieve the next page of results please supply this `cursor` tag to resume the query from your previous result and get the next page. If there are no more results you will just retrieve an empty result.
@@ -470,7 +481,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -484,6 +495,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/{id}:
     get:
+      deprecated: true
       operationId: getExpressionAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -499,14 +511,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -529,7 +542,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -543,6 +556,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/{id}/versions:
     get:
+      deprecated: true
       operationId: getExpressionVersionsAsUser
       parameters:
       - description: Expression object run ID (runId).
@@ -579,6 +593,7 @@ paths:
       - Expression SPoT as User
   /api/v1/as-user/expressions/{id}/versions/{version}:
     get:
+      deprecated: true
       operationId: getExpressionByVersionAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -600,14 +615,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -630,7 +646,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
