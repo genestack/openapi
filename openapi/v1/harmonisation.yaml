@@ -28,8 +28,8 @@ paths:
   /api/v1/harmonisation/runs:
     get:
       description: |-
-        Returns every run the user started, newest first, those that are over included, without the files each
-        listing found.
+        Returns every run the user started, newest first, those that are over included, without the files their
+        steps stored and the Curator's feedback.
       operationId: listHarmonisationRuns
       responses:
         "200":
@@ -68,7 +68,7 @@ paths:
         Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
         Pod has reported ready. The user needs usable LLM credentials to start it, and each step that calls the LLM
         takes them as they are when it starts: credentials saved later apply to the next such step. For each
-        upload-to-odm or export step, ODM issues an API token of the user's in the request that asks for it, named
+        export step, ODM issues an API token of the user's in the request that asks for it, named
         after the run and the step, which the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
         the run harmonises: once the Pod reports ready, ODM queues the run's first extract step on that folder
         itself, with no call to `.../extract`.
@@ -120,7 +120,7 @@ paths:
   /api/v1/harmonisation/runs/{id}:
     get:
       description: |-
-        Returns a run the user started, with its steps and what each listing found.
+        Returns a run the user started, with its steps.
       operationId: getHarmonisationRun
       parameters:
       - description: Id of the run.
@@ -167,126 +167,6 @@ paths:
       tags:
       - Harmonisation
       summary: Retrieve a Harmonise run.
-  /api/v1/harmonisation/runs/{id}/steps:
-    post:
-      description: |-
-        Queues a list-files step on a READY or RUNNING run, after the steps asked for before: the run's Pod lists
-        the files under a path of a bucket. Both are optional: the run's bucket, the whole bucket.
-      operationId: listFilesInHarmonisationRun
-      parameters:
-      - description: Id of the run.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          minimum: 1
-          type: integer
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/HarmonisationListFilesRequest"
-        required: false
-      responses:
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
-        "400":
-          content: {}
-          description: The run id is not a number, an invalid bucket name, or no bucket given on a run started without one.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
-        "404":
-          content: {}
-          description: No run with this id, or not one the user started.
-        "409":
-          content: {}
-          description: The run cannot take a step. It is not ready yet, or it is finished.
-        "503":
-          content: {}
-          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      tags:
-      - Harmonisation
-      summary: List files in a Harmonise run.
-  /api/v1/harmonisation/runs/{id}/upload:
-    post:
-      description: |-
-        Queues an upload-to-odm step on a READY run with no step queued or running: the run's Pod imports the files of its latest
-        successful listing into ODM as a study, as the user. The listing must hold `study.tsv` and `samples.tsv`;
-        every `*.gct` is imported as expression data of those samples, with `<name>_metadata.tsv` as its metadata.
-        If the run's Pod has not started the step 30 seconds after the request, as the request failed before
-        starting it, the step is withdrawn: ask again.
-      operationId: uploadHarmonisationRunToOdm
-      parameters:
-      - description: Id of the run.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          minimum: 1
-          type: integer
-      responses:
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
-        "400":
-          content: {}
-          description: The run id is not a number.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
-        "404":
-          content: {}
-          description: No run with this id, or not one the user started.
-        "409":
-          content: {}
-          description: |-
-            The run cannot take this step: it is not READY, or has a step queued or running; no listing has found any
-            files yet; the latest listing's keys come to more than one step carries to the run's Pod, 4 MiB; or its
-            Pod took another step meanwhile and did not start this one, so ask again.
-        "503":
-          content: {}
-          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      tags:
-      - Harmonisation
-      summary: Upload what a Harmonise run listed to ODM.
   /api/v1/harmonisation/runs/{id}/check-llm:
     post:
       description: |-
@@ -1109,8 +989,8 @@ components:
           readOnly: true
           type: string
         bucket:
-          description: The bucket of the run's dataset folder, as the start named it. list-files steps and the
-            first extraction read it when they name none.
+          description: The bucket of the run's dataset folder, as the start named it. The first extraction reads
+            it when it names none.
           readOnly: true
           type: string
         path:
@@ -1124,7 +1004,7 @@ components:
           type: boolean
         steps:
           description: The steps the Curator asked for, in order; the shutdown step last once a run whose Pod reported ready is finished.
-            In run lists, without the files each listing found and without the Curator's feedback.
+            In run lists, without the files their steps stored and the Curator's feedback.
           items:
             $ref: "#/components/schemas/HarmonisationRunStep"
           readOnly: true
@@ -1151,17 +1031,13 @@ components:
         path: harmonisation-demo/study-1
         connected: true
         steps:
-        - id: list-files-1
-          action: list-files
+        - id: extract-1
+          action: extract
           status: SUCCEEDED
           startedAt: "2026-10-24T17:19:26.010Z"
-          finishedAt: "2026-10-24T17:19:26.412Z"
+          finishedAt: "2026-10-24T17:21:02.412Z"
           bucket: bio-test-data
           path: harmonisation-demo/study-1
-          files:
-          - key: harmonisation-demo/study-1/study.tsv
-            size: 191
-            lastModified: "2026-10-24T17:16:03Z"
     HarmonisationRunStudy:
       description: |-
         The study the run harmonises, as ODM read it from a review payload when it arrived: from the latest
@@ -1201,17 +1077,14 @@ components:
         them.
       properties:
         id:
-          description: Unique within the run, `list-files-1`, `list-files-2`, ..., `upload-to-odm-1`, ...,
-            `check-llm-1`, ..., `extract-1`, ..., `transform-1`, ..., `export-1`, ..., and `shutdown`, which ends
-            every run finished after its Pod reported ready. Each action counts on its own, and a number can be
+          description: Unique within the run, `check-llm-1`, `check-llm-2`, ..., `extract-1`, ..., `transform-1`,
+            ..., `export-1`, ..., and `shutdown`, which ends every run finished after its Pod reported ready. Each action counts on its own, and a number can be
             missing, taken by a request that was refused. `extract-1` is the extraction ODM queues itself; a
             Curator's extract steps are `extract-2` on.
           readOnly: true
           type: string
         action:
           enum:
-          - list-files
-          - upload-to-odm
           - check-llm
           - extract
           - transform
@@ -1259,18 +1132,12 @@ components:
           readOnly: true
           type: string
         bucket:
-          description: What a list-files or an extract step reads, or the listing an upload-to-odm step uploads.
+          description: What an extract step reads.
           readOnly: true
           type: string
         path:
           readOnly: true
           type: string
-        files:
-          description: What a list-files step listed, so far; empty when it found nothing; absent in run lists.
-          items:
-            $ref: "#/components/schemas/HarmonisationFile"
-          readOnly: true
-          type: array
         storedFiles:
           description: |-
             The files an extract or a transform step stored in ODM's internal storage, which outlive the run's
@@ -1279,12 +1146,6 @@ components:
             absent for other steps and in run lists.
           items:
             $ref: "#/components/schemas/HarmonisationStoredFile"
-          readOnly: true
-          type: array
-        keys:
-          description: The keys an upload-to-odm step uploads.
-          items:
-            type: string
           readOnly: true
           type: array
         upload:
@@ -1335,31 +1196,11 @@ components:
       - status
       type: object
       example:
-        id: list-files-1
-        action: list-files
+        id: extract-2
+        action: extract
         status: PENDING
         bucket: bio-test-data
         path: harmonisation-demo/study-1
-    HarmonisationFile:
-      description: A file a list-files step found under its path.
-      properties:
-        key:
-          readOnly: true
-          type: string
-        size:
-          description: Size in bytes.
-          format: int64
-          readOnly: true
-          type: integer
-        lastModified:
-          description: ISO 8601 in UTC.
-          readOnly: true
-          type: string
-      required:
-      - key
-      - size
-      - lastModified
-      type: object
     HarmonisationStoredFile:
       description: A file a step stored in ODM's internal storage.
       properties:
@@ -1386,7 +1227,7 @@ components:
       - size
       type: object
     HarmonisationOdmUpload:
-      description: What an upload-to-odm or an export step imported into ODM, once it has.
+      description: What an export step imported into ODM, once it has.
       properties:
         studyAccession:
           readOnly: true
@@ -1394,12 +1235,6 @@ components:
         sampleGroupAccession:
           readOnly: true
           type: string
-        expressionGroupAccessions:
-          description: One per imported GCT file; empty without any, and for export.
-          items:
-            type: string
-          readOnly: true
-          type: array
       required:
       - studyAccession
       - sampleGroupAccession
@@ -1419,18 +1254,6 @@ components:
       type: object
       example:
         bucket: bio-test-data
-        path: harmonisation-demo/study-1
-    HarmonisationListFilesRequest:
-      description: A list-files step. Both fields are optional.
-      properties:
-        bucket:
-          description: Bucket to list; the run's bucket when absent.
-          type: string
-        path:
-          description: Folder within the bucket; the whole bucket when absent.
-          type: string
-      type: object
-      example:
         path: harmonisation-demo/study-1
     HarmonisationExtractRequest:
       description: An extract step. The first extraction of a run names `path`; changes to an extraction give
