@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `integration` API: `/api/v1/integration`, `/api/v1/omics`, `/api/v1/links` and `/api/v1/data-types`. These endpoints give the same results.
+
     This swagger page describes the integrationUser APIs for ODM. These are typically used to find and retrieve study, sample and processed (signal) data and metadata for a given query.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -29,6 +31,7 @@ tags:
 paths:
   /api/v1/as-user/data-types:
     get:
+      deprecated: true
       description: This endpoint is for instructional uses and can be used to get
         the latest list of Data Types.
       operationId: getDataTypesAsUser
@@ -64,6 +67,7 @@ paths:
       - Linkage as User
   /api/v1/as-user/data-types/links:
     get:
+      deprecated: true
       description: "This endpoint should be used for instructional needs, and can\
         \ be used in order to get the links between the Data Types."
       operationId: getDataTypesLinksAsUser
@@ -106,6 +110,7 @@ paths:
       - Linkage as User
   /api/v1/as-user/integration/link/expression/by/library/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -160,14 +165,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -205,6 +211,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/by/preparation/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -259,14 +266,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -305,6 +313,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/by/sample/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -359,14 +368,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -404,6 +414,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/group/by/study/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -440,14 +451,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -483,6 +495,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/run-to-libraries/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -528,7 +541,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -543,6 +556,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/run-to-preparations/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -588,7 +602,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -603,6 +617,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/expression/run-to-samples/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -648,7 +663,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -663,6 +678,7 @@ paths:
       - Expression integration as User
   /api/v1/as-user/integration/link/flow-cytometry/by/sample/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -717,14 +733,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -763,6 +780,7 @@ paths:
       - Flow Cytometry (FACS) integration as User
   /api/v1/as-user/integration/link/flow-cytometry/group/by/study/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -799,14 +817,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -842,6 +861,7 @@ paths:
       - Flow Cytometry (FACS) integration as User
   /api/v1/as-user/integration/link/flow-cytometry/run-to-samples/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -887,7 +907,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -902,6 +922,7 @@ paths:
       - Flow Cytometry (FACS) integration as User
   /api/v1/as-user/integration/link/libraries/by/samples:
     get:
+      deprecated: true
       description: |+
         Retrieve library metadata objects whose linked sample metadata matches all supplied conditions.
 
@@ -990,14 +1011,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1032,6 +1054,7 @@ paths:
       - Library integration as User
   /api/v1/as-user/integration/link/library/by/sample/{id}:
     get:
+      deprecated: true
       operationId: getLibraryBySampleAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -1047,14 +1070,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1096,6 +1120,7 @@ paths:
       - Library integration as User
   /api/v1/as-user/integration/link/library/group/by/study/{id}:
     get:
+      deprecated: true
       operationId: getLibraryGroupsByStudyAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -1140,6 +1165,7 @@ paths:
       - Library integration as User
   /api/v1/as-user/integration/link/library/libraries-to-samples/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -1185,7 +1211,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -1200,6 +1226,7 @@ paths:
       - Library integration as User
   /api/v1/as-user/integration/link/preparation/by/sample/{id}:
     get:
+      deprecated: true
       operationId: getPreparationBySampleAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -1215,14 +1242,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1264,6 +1292,7 @@ paths:
       - Preparation integration as User
   /api/v1/as-user/integration/link/preparation/group/by/study/{id}:
     get:
+      deprecated: true
       operationId: getPreparationGroupsByStudyAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -1308,6 +1337,7 @@ paths:
       - Preparation integration as User
   /api/v1/as-user/integration/link/preparation/preparations-to-samples/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -1353,7 +1383,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -1368,6 +1398,7 @@ paths:
       - Preparation integration as User
   /api/v1/as-user/integration/link/preparations/by/samples:
     get:
+      deprecated: true
       description: |+
         Retrieve preparation metadata objects whose linked sample metadata matches all supplied conditions.
 
@@ -1456,14 +1487,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1498,6 +1530,7 @@ paths:
       - Preparation integration as User
   /api/v1/as-user/integration/link/samples/by/libraries:
     get:
+      deprecated: true
       description: |+
         Retrieve sample metadata objects whose linked library metadata matches all supplied conditions.
 
@@ -1586,14 +1619,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1628,6 +1662,7 @@ paths:
       - Sample integration as User
   /api/v1/as-user/integration/link/samples/by/preparations:
     get:
+      deprecated: true
       description: |+
         Retrieve sample metadata objects whose linked preparation metadata matches all supplied conditions.
 
@@ -1717,14 +1752,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1759,6 +1795,7 @@ paths:
       - Sample integration as User
   /api/v1/as-user/integration/link/samples/by/study/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -1793,14 +1830,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1838,6 +1876,7 @@ paths:
       - Sample integration as User
   /api/v1/as-user/integration/link/studies/by/libraries:
     get:
+      deprecated: true
       description: |+
         Retrieve study metadata objects whose linked library metadata matches all supplied conditions.
 
@@ -1926,14 +1965,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -1968,6 +2008,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/link/studies/by/preparations:
     get:
+      deprecated: true
       description: |+
         Retrieve study metadata objects whose linked preparation metadata matches all supplied conditions.
 
@@ -2057,14 +2098,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2099,6 +2141,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/link/studies/by/samples:
     get:
+      deprecated: true
       description: |+
         Retrieve study metadata objects whose linked sample metadata matches all supplied conditions.
 
@@ -2187,14 +2230,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2229,6 +2273,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/link/study/by/sample/{id}:
     get:
+      deprecated: true
       operationId: getStudyBySampleAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -2244,14 +2289,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2285,6 +2331,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/link/studies/by/files:
     get:
+      deprecated: true
       description: |+
         Retrieve study metadata objects whose linked attached files metadata matches all supplied conditions.
 
@@ -2343,14 +2390,15 @@ paths:
           format: int32
           type: integer
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2385,6 +2433,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/link/study/by/file/{id}:
     get:
+      deprecated: true
       operationId: getStudyByFileAsUser
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -2400,14 +2449,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2441,6 +2491,7 @@ paths:
       - Study integration as User
   /api/v1/as-user/integration/fulltext/search/studies:
     post:
+      deprecated: true
       description: |-
         Find studies and retrieve their data using full-text search or facet search by metadata of the study itself or its child objects (samples, libraries, preparations, signal groups). Only studies available to the user are returned.
 
@@ -2493,6 +2544,7 @@ paths:
       x-codegen-request-body-name: request
   /api/v1/as-user/integration/link/variant/by/sample/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -2547,14 +2599,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2592,6 +2645,7 @@ paths:
       - Variant integration as User
   /api/v1/as-user/integration/link/variant/group/by/study/{id}:
     get:
+      deprecated: true
       description: |+
         ## Versioning
         Specific versions of omics data files (eg. GCT) can be queried via the useVersions parameter. Different versions of an omics data file are associated via their CHAIN_ID metadata value. This CHAIN_ID can be supplied to the useVersions parameter along with the version number or specific omics data file accessions to include them in the query. If nothing is supplied to the useVersions parameter then only the active version (which is usually the last one imported) is queried. This acts as a filter before the rest of the query is carried out.
@@ -2628,14 +2682,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -2671,6 +2726,7 @@ paths:
       - Variant integration as User
   /api/v1/as-user/integration/link/variant/run-to-samples/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
@@ -2716,7 +2772,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -2731,6 +2787,7 @@ paths:
       - Variant integration as User
   /api/v1/as-user/links:
     get:
+      deprecated: true
       description: Please make sure that this endpoint should be used only for getting
         all links to a specific object. In case you specify both firstId and secondId
         the expected answer would be true for existing links and false for no link
@@ -2802,6 +2859,7 @@ paths:
       - Linkage as User
   /api/v1/as-user/links/get-batch:
     post:
+      deprecated: true
       description: Please make sure to use that endpoint for batch calls only. You
         are not allowed to pass 'mixed' objects. e.g. Studies and Samples at the same
         time. Please always specify firstType.
@@ -2843,6 +2901,7 @@ paths:
       x-codegen-request-body-name: request
   /api/v1/as-user/omics/cells:
     get:
+      deprecated: true
       description: |-
         Retrieve cell objects whose linked data matches all supplied conditions.
 
@@ -3039,6 +3098,7 @@ paths:
         - Omics queries as User
   /api/v1/as-user/omics/cells/expression/data:
     get:
+      deprecated: true
       description: |-
         Retrieve cell expression objects by searching across multiple metadata types.
 
@@ -3250,6 +3310,7 @@ paths:
         - Omics queries as User
   /api/v1/as-user/omics/expression/data:
     get:
+      deprecated: true
       description: "Retrieve any data objects whose linked data matches all supplied\
         \ conditions. This endpoint does not support search by expression linked to a Cell\
         \ group. Use the /omics/cells/expression/data endpoint for search by Cell expression.\
@@ -3472,14 +3533,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -3525,6 +3587,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/expression/group:
     get:
+      deprecated: true
       description: |+
         Retrieve group objects whose linked data matches all supplied conditions.
 
@@ -3740,14 +3803,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -3793,6 +3857,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/expression/streamed-data:
     get:
+      deprecated: true
       description: "Stream data from a given group for a tabular file that matches\
         \ a sample/library/preparations query/filter. If no query/filters are supplied\
         \ all expression data is returned. If a metadata filter is specified, this\
@@ -3964,7 +4029,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: The group or its data could not be found.
+          description: The group or its data could not be found, or the user has no access to the group.
         "422":
           content: {}
           description: The group has more than one data matrix, which is not
@@ -3982,6 +4047,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/flow-cytometry/data:
     get:
+      deprecated: true
       description: |+
         Retrieve flow cytometry data objects whose linked data matches all supplied conditions.
 
@@ -4199,14 +4265,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -4253,6 +4320,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/flow-cytometry/group:
     get:
+      deprecated: true
       description: |+
         Retrieve group objects whose linked data matches all supplied conditions.
 
@@ -4468,14 +4536,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -4521,6 +4590,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/samples:
     get:
+      deprecated: true
       description: |+
         Retrieve sample metadata objects whose linked data matches all supplied conditions.
 
@@ -4736,14 +4806,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -4790,6 +4861,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/variant/data:
     get:
+      deprecated: true
       description: |+
         Retrieve variant data objects whose linked data matches all supplied conditions.
 
@@ -5007,14 +5079,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -5060,6 +5133,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/variant/group:
     get:
+      deprecated: true
       description: |+
         Retrieve group objects whose linked data matches all supplied conditions.
 
@@ -5280,14 +5354,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -5333,6 +5408,7 @@ paths:
       - Omics queries as User
   /api/v1/as-user/omics/variant/streamed-data:
     get:
+      deprecated: true
       description: |+
         Stream data from a given group for a VCF file that matches a sample query/filter. If no query/filters are supplied all variant data is returned. If a metadata filter is specified, this endpoint will only return variant data that is associated with a sample via a metadata attribute.
 
@@ -5467,7 +5543,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: { }
-          description: The group or its data could not be found.
+          description: The group or its data could not be found, or the user has no access to the group.
         "422":
           content: { }
           description: The group has more than one data matrix, which is not
@@ -5485,6 +5561,7 @@ paths:
         - Omics queries as User
   /api/v1/as-user/omics/cells/analytics/cell-ratio:
     post:
+      deprecated: true
       operationId: cellRatioAsUser
       summary: "[BETA] Compute cell ratio statistics across groups or metadata attributes in single-cell data."
       tags:
@@ -5532,6 +5609,7 @@ paths:
         - Genestack-API-Token: [ ]
   /api/v1/as-user/omics/cells/analytics/differential-expression:
     post:
+      deprecated: true
       operationId: differentialExpressionAsUser
       summary: "[BETA] Perform differential gene expression analytics between case and control cell groups"
       tags:
@@ -5586,6 +5664,7 @@ paths:
         - Genestack-API-Token: [ ]
   /api/v1/as-user/omics/cells/analytics/gene-summary:
     post:
+      deprecated: true
       operationId: geneSummaryAsUser
       summary: "[BETA] Compute and retrieve descriptive statistics and visual summaries for single-cell data."
       tags:
@@ -5641,6 +5720,7 @@ paths:
         - Genestack-API-Token: [ ]
   /api/v1/as-user/integration/link/files/by/study/{id}:
     get:
+      deprecated: true
       operationId: getFilesByStudyAsUser
       parameters:
         - description: Unique identifier (accession) of the object.
@@ -5680,7 +5760,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: { }
-          description: Object with provided accession could not be found in ODM.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: { }
           description: "An internal server error occurred. This indicates an unexpected\

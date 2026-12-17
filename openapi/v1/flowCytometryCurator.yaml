@@ -1,6 +1,8 @@
 openapi: 3.1.0
 info:
   description: |-
+    **Deprecated.** Use the `flowCytometry` API: `/api/v1/flow-cytometries`. These endpoints give the same results.
+
     This swagger page describes the flowCytometryCurator API endpoints for ODM. These are typically used to find and retrieve flow cytometry data and metadata as well as update metadata.
     The APIs can be used for gated flow cytometry data in FACS format. For flow cytometry data in FCS format use the expression endpoints.
 
@@ -21,6 +23,7 @@ tags:
 paths:
   /api/v1/as-curator/flow-cytometries:
     get:
+      deprecated: true
       description: |+
         Retrieve all flow cytometry data and metadata objects that match a query.
 
@@ -130,14 +133,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -172,7 +176,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -186,6 +190,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/group:
     get:
+      deprecated: true
       description: |-
         Retrieve all group metadata objects that match a query.
 
@@ -258,14 +263,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -304,7 +310,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -318,6 +324,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/group/by/run/{id}:
     get:
+      deprecated: true
       operationId: getFlowCytometryGroupByRunAsCurator
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -333,14 +340,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -363,7 +371,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -377,6 +385,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/group/{id}:
     get:
+      deprecated: true
       operationId: getFlowCytometryGroupAsCurator
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -392,14 +401,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -422,7 +432,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -436,6 +446,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/runs/by/group/{id}:
     get:
+      deprecated: true
       description: |+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size together with a `cursor` tag. To retrieve the next page of results please supply this `cursor` tag to resume the query from your previous result and get the next page. If there are no more results you will just retrieve an empty result.
@@ -477,7 +488,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -491,6 +502,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/{id}:
     get:
+      deprecated: true
       operationId: getFlowCytometryAsCurator
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -506,14 +518,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -536,7 +549,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -549,6 +562,7 @@ paths:
       tags:
       - Flow Cytometry SPoT as Curator
     patch:
+      deprecated: true
       description: |-
         ## Basic operation
         The object metadata is updated using the supplied map of attribute names to attribute values. There are two cases:
@@ -590,7 +604,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -605,6 +619,7 @@ paths:
       x-codegen-request-body-name: body
   /api/v1/as-curator/flow-cytometries/{id}/versions:
     get:
+      deprecated: true
       operationId: getFlowCytometryVersionsAsCurator
       parameters:
       - description: Unique identifier (accession) of the object.
@@ -641,6 +656,7 @@ paths:
       - Flow Cytometry SPoT as Curator
   /api/v1/as-curator/flow-cytometries/{id}/versions/{version}:
     get:
+      deprecated: true
       operationId: getFlowCytometryByVersionAsCurator
       parameters:
       - description: Supply this parameter with the value `term_id` as part of the
@@ -662,14 +678,15 @@ paths:
         schema:
           type: string
       - description: |-
-          The parameter defines amount of metadata attributes to return:
+          Specifies which metadata attributes the response contains. The response always contains `genestack:accession`.
 
-          1. `minimal_data` - return metadata attributes according to the default template.
-          2. `extended_data_included` - return metadata attributes according to applied template, if object doesn’t have applied template, default template will be used. This is the default for User endpoints.
-          3. `original_data_included` - return all metadata attributes with values and null attributes, if they are present in the applied template. This is the default for Curator endpoints.
+          1. `minimal_data`: the attributes of the default template. An attribute without a value has the value `null`.
+          2. `extended_data_included`: the attributes of the template that is applied to the object. If no template is applied, the attributes of the default template. For a sample, library, preparation or data object, the template of its group applies. An attribute without a value has the value `null`.
+          3. `original_data_included`: the attributes of `extended_data_included`, and all other attributes that have a value. This is the default.
         in: query
         name: returnedMetadataFields
         schema:
+          default: original_data_included
           enum:
           - minimal_data
           - extended_data_included
@@ -692,7 +709,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "404":
           content: {}
-          description: No object exists with the given ID.
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
