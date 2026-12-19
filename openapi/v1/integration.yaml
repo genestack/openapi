@@ -507,6 +507,8 @@ paths:
         Create a link between a group of cell expression objects and a group of cell metadata.
 
         A cell expression object can be linked to one cell metadata object only.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionGroupCellGroupLink
       parameters:
         - description: The ID (accession) of the cell expression group object
@@ -538,7 +540,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -610,6 +612,8 @@ paths:
 
         An expression object can be linked to one object only. If an expression object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Expression objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionGroupLibraryGroupLink
       parameters:
       - description: The ID (accession) of the group of run-level objects (corresponding
@@ -642,7 +646,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -715,6 +719,8 @@ paths:
 
         An expression object can be linked to one object only. If an expression object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Expression objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionGroupPreparationGroupLink
       parameters:
       - description: The ID (accession) of the group of run-level objects (corresponding
@@ -748,7 +754,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -823,6 +829,8 @@ paths:
         Expression objects of the same group can only be linked to objects of the same study.
 
          Users can specify a custom metadata field for linking omics data to samples via the “linkingAttribute” parameter, if not specified the “Sample Source ID“ sample metadata attribute will be used by default.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionGroupSampleGroupLink
       parameters:
       - description: The ID (accession) of the group of run-level objects (corresponding
@@ -864,7 +872,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -1116,6 +1124,8 @@ paths:
 
         An expression object can be linked to one object only. If an expression object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Expression objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionLibraryLink
       parameters:
       - description: The ID (accession) of the run-level object (corresponding to
@@ -1145,7 +1155,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -1216,6 +1226,8 @@ paths:
 
         An expression object can be linked to one object only. If an expression object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Expression objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionPreparationLink
       parameters:
       - description: The ID (accession) of the run-level object (corresponding to
@@ -1245,7 +1257,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -1316,6 +1328,8 @@ paths:
 
         An expression object can be linked to one object only. If an expression object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Expression objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createExpressionSampleLink
       parameters:
       - description: The ID (accession) of the run-level object (corresponding to
@@ -1345,7 +1359,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -1606,6 +1620,8 @@ paths:
         Flow-cytometry objects of the same group can only be linked to objects of the same study.
 
         Users can specify a custom metadata field for linking omics data to samples via the “linkingAttribute” parameter, if not specified the “Sample Source ID“ sample metadata attribute will be used by default.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createFlowCytometryGroupSampleGroupLink
       parameters:
       - description: The ID (accession) of the group of run-level objects (corresponding
@@ -1646,7 +1662,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: "Sample group, signal group or samples to the link were not\
@@ -1779,6 +1795,8 @@ paths:
 
         A flow-cytometry object can be linked to one object only. If a flow-cytometry object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Flow-cytometry objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createFlowCytometrySampleLink
       parameters:
       - description: The ID (accession) of the run-level data block
@@ -1807,7 +1825,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2123,6 +2141,8 @@ paths:
         Create links between samples and libraries.
 
         Library objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createLibraryGroupSampleGroupLink
       parameters:
       - description: The ID (accession) of the library group object
@@ -2151,7 +2171,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2280,6 +2300,8 @@ paths:
         Create a link between a library and a sample.
 
         Library objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createLibrarySampleLink
       parameters:
       - description: The ID (accession) of the library object
@@ -2308,7 +2330,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2493,6 +2515,8 @@ paths:
         Create links between samples and preparations.
 
         Preparation objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createPreparationGroupSampleGroupLink
       parameters:
       - description: The ID (accession) of the preparation group object
@@ -2521,7 +2545,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2650,6 +2674,8 @@ paths:
         Create a link between a preparation and a sample.
 
         Preparation objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createPreparationSampleLink
       parameters:
       - description: The ID (accession) of the preparation object
@@ -2678,7 +2704,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2878,6 +2904,8 @@ paths:
         Create a link between a group of sample objects and a study.
 
         Sample objects of the same group can only be linked to the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createSampleGroupStudyLink
       parameters:
       - description: The ID (accession) of the sample group object
@@ -2906,7 +2934,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -2975,6 +3003,8 @@ paths:
         Create a link between a sample and a study.
 
         Sample objects of the same group can only be linked to the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createSampleStudyLink
       parameters:
       - description: The ID (accession) of the sample object
@@ -3003,7 +3033,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -4224,6 +4254,8 @@ paths:
         Variant objects of the same group can only be linked to objects of the same study.
 
          Users can specify a custom metadata field for linking omics data to samples via the “linkingAttribute” parameter, if not specified the “Sample Source ID“ sample metadata attribute will be used by default.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createVariantGroupSampleGroupLink
       parameters:
       - description: The ID (accession) of the group of run-level objects (corresponding
@@ -4264,7 +4296,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: "Sample group, signal group or samples to the link were not\
@@ -4398,6 +4430,8 @@ paths:
 
         A variant object can be linked to one object only. If a variant object is already linked to another object, this link will be deleted and a new link with the specified object will be created.
         Variant objects of the same group can only be linked to objects of the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createVariantSampleLink
       parameters:
       - description: The ID (accession) of the run-level object (corresponding to
@@ -4427,7 +4461,7 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
@@ -7664,6 +7698,8 @@ paths:
         Create links between cells and samples.
 
         Cell objects of the same group can be linked to sample objects from multiple sample groups, but only within the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createCellGroupSampleGroupLink
       parameters:
         - description: The ID (accession) of the cell group object
@@ -7695,7 +7731,7 @@ paths:
             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: { }
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: { }
           description: No object exists with the given ID, or the user has no access to it.
@@ -7716,6 +7752,8 @@ paths:
         Create links between cells and libraries.
 
         Cell objects of the same group can be linked to library objects from multiple library groups, but only within the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createCellGroupLibraryGroupLink
       parameters:
         - description: The ID (accession) of the cell group object
@@ -7747,7 +7785,7 @@ paths:
             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: { }
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: { }
           description: No object exists with the given ID, or the user has no access to it.
@@ -7768,6 +7806,8 @@ paths:
         Create links between cells and preparations.
 
         Cell objects of the same group can be linked to preparation objects from multiple preparation groups, but only within the same study.
+
+        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
       operationId: createCellGroupPreparationGroupLink
       parameters:
         - description: The ID (accession) of the cell group object
@@ -7799,7 +7839,7 @@ paths:
             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: { }
-          description: The user has no edit access to the study of the object.
+          description: The user has no edit access to the target study or to the linked object.
         "404":
           content: { }
           description: No object exists with the given ID, or the user has no access to it.
