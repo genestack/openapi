@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   description: |-
-    **Deprecated.** Use the `integration` API: `/api/v1/integration`, `/api/v1/omics`, `/api/v1/links` and `/api/v1/data-types`. These endpoints give the same results.
+    **Deprecated.** Use the `integration` API: `/api/v1/integration` and `/api/v1/omics`. These endpoints give the same results.
 
     This swagger page describes the integrationCurator API endpoints for ODM. These are typically used to link experimental data and metadata to samples, and samples to studies.
 
@@ -32,85 +32,6 @@ tags:
 - name: Validation summary as Curator
 - name: Variant integration as Curator
 paths:
-  /api/v1/as-curator/data-types:
-    get:
-      deprecated: true
-      description: This endpoint is for instructional uses and can be used to get
-        the latest list of Data Types.
-      operationId: getDataTypesAsCurator
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  type: string
-                type: array
-                uniqueItems: true
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: Lists all available data types.
-      tags:
-      - Linkage as Curator
-  /api/v1/as-curator/data-types/links:
-    get:
-      deprecated: true
-      description: "This endpoint should be used for instructional needs, and can\
-        \ be used in order to get the links between the Data Types."
-      operationId: getDataTypesLinksAsCurator
-      parameters:
-      - description: Return only links with the specified data type.
-        in: query
-        name: type
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  $ref: "#/components/schemas/SourceTypePair"
-                type: array
-                uniqueItems: true
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: List all possible links between data types that match the specified
-        criteria.
-      tags:
-      - Linkage as Curator
   /api/v1/as-curator/integration/link/expression/by/library/{id}:
     get:
       deprecated: true
@@ -4423,9 +4344,14 @@ paths:
   /api/v1/as-curator/links:
     delete:
       deprecated: true
-      description: "This method should be used in case you want to delete the links\
-        \ of an object. Please, keep in mind that deleting a link between a Study and a\
-        \ Sample will not delete the link between the corresponding Sample and its signal."
+      description: |-
+        **Deprecated.** Use [`DELETE /api/v1/integration/link/xrefset/{sourceId}/to/expression/group/{targetId}`](/swagger/?urls.primaryName=integration).
+
+        This endpoint supports only deletion of links between gene-transcript mapping xrefsets and expression groups.
+
+        Supply the IDs of the xrefset and the expression group in `firstId` and `secondId`, in any order. The `firstType` and `secondType` parameters are optional.
+
+        Only the owner of the study of the expression group can delete the link.
       operationId: deleteLinkAsCurator
       parameters:
       - description: Object ID (accession) (e.g. accession of study)
@@ -4462,6 +4388,9 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: The user is not the owner of the study of the expression group.
         "404":
           content: {}
           description: No links were found.
@@ -4478,10 +4407,10 @@ paths:
       - Linkage as Curator
     get:
       deprecated: true
-      description: Please make sure that this endpoint should be used only for getting
-        all links to a specific object. In case you specify both firstId and secondId
-        the expected answer would be true for existing links and false for no link
-        between the objects.
+      description: |-
+        **Deprecated.** Use [`GET /api/v1/integration/link/xrefset/by/expression/group/{id}`](/swagger/?urls.primaryName=integration) or [`GET /api/v1/integration/link/expression/group/by/xrefset/{id}`](/swagger/?urls.primaryName=integration).
+
+        This endpoint supports only retrieval of links between gene-transcript mapping xrefsets and expression groups.
       operationId: getLinksByParamsAsCurator
       parameters:
       - description: Object ID (accession) (e.g. accession of study)
@@ -4549,10 +4478,14 @@ paths:
       - Linkage as Curator
     post:
       deprecated: true
-      description: "This method should be used only in case you need to create links\
-        \ between 2 objects. Links are created both ways (e.g. when linking Object\
-        \ A to Object B it can be done both ways, by linking firstType to secondType\
-        \ and vice versa)."
+      description: |-
+        **Deprecated.** Use [`POST /api/v1/integration/link/xrefset/{sourceId}/to/expression/group/{targetId}`](/swagger/?urls.primaryName=integration).
+
+        This endpoint supports only creation of links between gene-transcript mapping xrefsets and expression groups.
+
+        In each item of the request body, supply the IDs of the xrefset and the expression group in `firstId` and `secondId`, in any order. The `firstType` and `secondType` fields are optional.
+
+        To create a link, the user must have edit access to the study of the expression group. You can link one xrefset to many expression groups. You can link an expression group to one xrefset only.
       operationId: saveLinksAsCurator
       requestBody:
         content:
@@ -4578,6 +4511,9 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: The user has no edit access to the study of the expression group.
         "409":
           content: {}
           description: Link cannot be created due to conflict with existing link
@@ -4593,48 +4529,6 @@ paths:
       tags:
       - Linkage as Curator
       x-codegen-request-body-name: links
-  /api/v1/as-curator/links/get-batch:
-    post:
-      deprecated: true
-      description: Please make sure to use that endpoint for batch calls only. You
-        are not allowed to pass 'mixed' objects. e.g. Studies and Samples at the same
-        time. Please always specify firstType.
-      operationId: getLinksByIdsAsCurator
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/BatchOfIds"
-        required: false
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ListResponse"
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: "Finds existing links by passing many IDs. \nPagination goes through\
-        \ all links matched the criteria."
-      tags:
-      - Linkage as Curator
-      x-codegen-request-body-name: request
   /api/v1/as-curator/omics/cells:
     get:
       deprecated: true
@@ -7733,8 +7627,6 @@ components:
       $ref: "./schemas/integration/AttributeInvalidValue.yaml"
     AttributeValidationSummary:
       $ref: "./schemas/integration/AttributeValidationSummary.yaml"
-    BatchOfIds:
-      $ref: "./schemas/integration/BatchOfIds.yaml"
     DataItem:
       $ref: "./schemas/integration/DataItem.yaml"
     DataPresentation:
@@ -7773,8 +7665,6 @@ components:
       $ref: "./schemas/preparation/Preparation.yaml"
     Relationships:
       $ref: "./schemas/integration/Relationships.yaml"
-    SourceTypePair:
-      $ref: "./schemas/integration/SourceTypePair.yaml"
     StreamingOutput:
       $ref: "./schemas/integration/StreamingOutput.yaml"
     Study:
