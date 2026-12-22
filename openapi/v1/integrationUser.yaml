@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   description: |-
-    **Deprecated.** Use the `integration` API: `/api/v1/integration`, `/api/v1/omics`, `/api/v1/links` and `/api/v1/data-types`. These endpoints give the same results.
+    **Deprecated.** Use the `integration` API: `/api/v1/integration` and `/api/v1/omics`. These endpoints give the same results.
 
     This swagger page describes the integrationUser APIs for ODM. These are typically used to find and retrieve study, sample and processed (signal) data and metadata for a given query.
 
@@ -29,85 +29,6 @@ tags:
 - name: Study integration as User
 - name: Variant integration as User
 paths:
-  /api/v1/as-user/data-types:
-    get:
-      deprecated: true
-      description: This endpoint is for instructional uses and can be used to get
-        the latest list of Data Types.
-      operationId: getDataTypesAsUser
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  type: string
-                type: array
-                uniqueItems: true
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: Lists all available data types.
-      tags:
-      - Linkage as User
-  /api/v1/as-user/data-types/links:
-    get:
-      deprecated: true
-      description: "This endpoint should be used for instructional needs, and can\
-        \ be used in order to get the links between the Data Types."
-      operationId: getDataTypesLinksAsUser
-      parameters:
-      - description: Return only links with the specified data type.
-        in: query
-        name: type
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  $ref: "#/components/schemas/SourceTypePair"
-                type: array
-                uniqueItems: true
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: List all possible links between data types that match the specified
-        criteria.
-      tags:
-      - Linkage as User
   /api/v1/as-user/integration/link/expression/by/library/{id}:
     get:
       deprecated: true
@@ -2788,10 +2709,10 @@ paths:
   /api/v1/as-user/links:
     get:
       deprecated: true
-      description: Please make sure that this endpoint should be used only for getting
-        all links to a specific object. In case you specify both firstId and secondId
-        the expected answer would be true for existing links and false for no link
-        between the objects.
+      description: |-
+        **Deprecated.** Use [`GET /api/v1/integration/link/xrefset/by/expression/group/{id}`](/swagger/?urls.primaryName=integration) or [`GET /api/v1/integration/link/expression/group/by/xrefset/{id}`](/swagger/?urls.primaryName=integration).
+
+        This endpoint supports only retrieval of links between gene-transcript mapping xrefsets and expression groups.
       operationId: getLinksByParamsAsUser
       parameters:
       - description: Object ID (accession) (e.g. accession of study)
@@ -2857,48 +2778,6 @@ paths:
       summary: Finds existing links matching the specified criteria.
       tags:
       - Linkage as User
-  /api/v1/as-user/links/get-batch:
-    post:
-      deprecated: true
-      description: Please make sure to use that endpoint for batch calls only. You
-        are not allowed to pass 'mixed' objects. e.g. Studies and Samples at the same
-        time. Please always specify firstType.
-      operationId: getLinksByIdsAsUser
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/BatchOfIds"
-        required: false
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ListResponse"
-          description: The request was successful. The returned value is a list of
-            objects.
-        "400":
-          content: {}
-          description: Entities cannot be retrieved.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      summary: "Finds existing links by passing many IDs. \nPagination goes through\
-        \ all links matched the criteria."
-      tags:
-      - Linkage as User
-      x-codegen-request-body-name: request
   /api/v1/as-user/omics/cells:
     get:
       deprecated: true
@@ -5774,8 +5653,6 @@ paths:
         - Files integration as User
 components:
   schemas:
-    BatchOfIds:
-      $ref: "./schemas/integration/BatchOfIds.yaml"
     DataItem:
       $ref: "./schemas/integration/DataItem.yaml"
     DataPresentation:
@@ -5810,8 +5687,6 @@ components:
       $ref: "./schemas/preparation/Preparation.yaml"
     Relationships:
       $ref: "./schemas/integration/Relationships.yaml"
-    SourceTypePair:
-      $ref: "./schemas/integration/SourceTypePair.yaml"
     StreamingOutput:
       $ref: "./schemas/integration/StreamingOutput.yaml"
     Study:
