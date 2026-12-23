@@ -66,11 +66,11 @@ paths:
     post:
       description: |-
         Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
-        Pod has reported ready. The user needs usable LLM credentials to start it, and each step that calls the LLM
-        takes them as they are when it starts: credentials saved later apply to the next such step. For each
+        Pod is ready and has started the run's first step. The user needs usable LLM credentials to start it, and each step that calls the LLM
+        takes them as they are when it is asked for: credentials saved later apply to the next such step. For each
         export step, ODM issues an API token of the user's in the request that asks for it, named
         after the run and the step, which the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
-        the run harmonises: once the Pod reports ready, ODM queues the run's first extract step on that folder
+        the run harmonises: once the Pod reports ready, ODM starts the run's first extract step on that folder
         itself, with no call to `.../extract`.
       operationId: startHarmonisationRun
       requestBody:
@@ -173,7 +173,7 @@ paths:
         Queues a check-llm step on a READY or RUNNING run, after the steps asked for before: the run's Pod checks
         its LLM credentials with one request that costs no tokens, the provider's lookup of the model. The step
         SUCCEEDED, or FAILED with a `failure` that names the cause. It checks the credentials the user has saved
-        when the step starts.
+        when they ask for it.
       operationId: checkHarmonisationRunLlm
       parameters:
       - description: Id of the run.
@@ -211,7 +211,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
+            be reached or refused the request, or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -226,9 +226,9 @@ paths:
   /api/v1/harmonisation/runs/{id}/extract:
     post:
       description: |-
-        Queues an extract step on a READY run with no step queued or running: the run's Pod reads a folder of a
+        Starts an extract step on a READY run with no step queued or running: the run's Pod reads a folder of a
         bucket into tables, and sends what it read for review (`reviewKind` `extraction`, at `.../review`). The
-        first extraction is queued by ODM on the folder the start named, once the Pod is ready; one asked for here
+        first extraction is started by ODM on the folder the start named, once the Pod is ready; one asked for here
         names the folder in `path`, and `bucket` defaults to the run's bucket. Changes to an
         extraction name it in `feedback.attemptStepId`, which must be the latest successful extract step: the new
         attempt revises its reading plan with the comments, on the same bucket and path unless the request gives
@@ -256,7 +256,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
+          description: The run took the step. The returned value is the step.
         "400":
           content: {}
           description: The run id is not a number, an invalid bucket name, no bucket given on a run started without one, no `path` for the first extraction, or feedback outside its limits.
@@ -280,7 +280,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
+            be reached or refused the request, or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -295,7 +295,7 @@ paths:
   /api/v1/harmonisation/runs/{id}/transform:
     post:
       description: |-
-        Queues a transform step on a READY run with no step queued or running: the run's Pod plans how the approved
+        Starts a transform step on a READY run with no step queued or running: the run's Pod plans how the approved
         extraction maps to a template, executes the plan and checks the result, and sends it for review (`reviewKind`
         `transformation`). Without `feedback` it approves the latest successful extraction and needs `templateId`.
         With `feedback` it revises the latest successful transform step, named in `feedback.attemptStepId`, on the same
@@ -324,7 +324,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
+          description: The run took the step. The returned value is the step.
         "400":
           content: {}
           description: The run id is not a number, no `templateId` for the first transformation, or feedback outside its limits.
@@ -348,7 +348,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
+            be reached or refused the request, or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -363,12 +363,11 @@ paths:
   /api/v1/harmonisation/runs/{id}/export:
     post:
       description: |-
-        Queues an export step on a READY run with no step queued or running, approving its latest successful
+        Starts an export step on a READY run with no step queued or running, approving its latest successful
         transformation: the run's Pod uploads the study and samples of the Package that transformation wrote to
         ODM's multipart imports as the user, and links them. The step's `upload` says what was imported. After a successful export the run takes no
-        more pipeline steps. ODM then finishes the run itself, as `.../finish` does, without a call to it: the run is
-        FINISHING until its Pod has shut down, then FINISHED. If the run's Pod has not started the step 30 seconds
-        after the request, as the request failed before starting it, the step is withdrawn: ask again.
+        more pipeline steps. The run then finishes by itself, as `.../finish` does, without a call to it: it is
+        FINISHING until its Pod has shut down, then FINISHED.
       operationId: exportHarmonisationRun
       parameters:
       - description: Id of the run.
@@ -385,7 +384,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
+          description: The run took the step. The returned value is the step.
         "400":
           content: {}
           description: The run id is not a number.
@@ -408,7 +407,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
+            be reached or refused the request, or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -465,8 +464,8 @@ paths:
           description: No run with this id, or not one the user started; no step with this id in it; or the step has no review payload.
         "503":
           content: {}
-          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request; try
-            again.
+          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request, or, while
+            the run is open, Kubernetes or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -528,8 +527,8 @@ paths:
             `html` is empty or null.
         "503":
           content: {}
-          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request; try
-            again.
+          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request, or, while
+            the run is open, Kubernetes or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -590,8 +589,8 @@ paths:
             this number; or the storage service no longer has the file.
         "503":
           content: {}
-          description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the file,
-            cannot be reached; try again.
+          description: ClickHouse, where the runs' history is kept, the storage service, which keeps the file, or,
+            while the run is open, Kubernetes cannot be reached; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -646,7 +645,7 @@ paths:
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request.
+            be reached or refused the request, or the run's Pod does not answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -937,8 +936,9 @@ components:
     HarmonisationRun:
       description: |-
         A Harmonise run: a Pod that applications started for the Curator, and steers one step at a time with calls
-        to it, from any of its replicas. Its record is kept in ClickHouse for good, and reads the same once the run is
-        over and its Pod is gone. A restart of applications does not affect it.
+        to it, from any of its replicas. While the run is live, its status and steps are read from its Pod. Its record
+        is kept in ClickHouse for good, and is what is read once the run is over and its Pod is gone. A restart of
+        applications does not affect it.
       properties:
         id:
           description: Id of the run, numbered 1, 2, 3, ... in the order runs start, where a start that failed may
@@ -948,8 +948,8 @@ components:
           type: integer
         status:
           description: |-
-            PENDING until the run's Pod has reported ready; READY to take a step, RUNNING while it has one running or queued;
-            FINISHING once the Curator finished it, or ODM did after a successful export, until its Pod has shut down;
+            PENDING until the run's Pod is ready and has started its first step; READY to take a step, RUNNING while it has one running or queued;
+            FINISHING once the Curator finished it, or an export succeeded, until its Pod has shut down;
             then FINISHED. FAILED when its Pod could not be created, died, went or ran past its deadline before it shut
             down, or reported what run_control.proto does not allow, or its shutdown step failed. FINISHED and FAILED
             are final.
@@ -995,11 +995,12 @@ components:
           type: string
         path:
           description: The run's dataset folder within `bucket`, as the start named it, without leading or trailing
-            slashes. Its first extract step reads it, queued by ODM once the Pod is ready.
+            slashes. Its first extract step reads it, started by ODM once the Pod is ready.
           readOnly: true
           type: string
         connected:
-          description: Whether the run's Pod is running now, in Kubernetes; false once the run is over.
+          description: Whether the run's Pod answered this request. While it does not, the run is shown as it was last
+            stored, and takes no step. False once the run is over.
           readOnly: true
           type: boolean
         steps:
@@ -1040,9 +1041,9 @@ components:
           path: harmonisation-demo/study-1
     HarmonisationRunStudy:
       description: |-
-        The study the run harmonises, as ODM read it from a review payload when it arrived: from the latest
-        transformation's package once a transform step sent one, else from the latest extraction's entity schema.
-        Absent until an extract step sent an entity schema with a title.
+        The study the run harmonises, as its Pod read it from a step's review payload: from the latest
+        transformation's package once a transform step that sent one has ended, else from the latest extraction's
+        entity schema. Absent until an extract step whose entity schema has a title has ended.
       properties:
         title:
           description: |-
@@ -1073,13 +1074,12 @@ components:
         - psoriasis vs healthy
         - GEO GSE127696
     HarmonisationRunStep:
-      description: A step that applications started on the run's Pod, or will, in the order the Curator asked for
-        them.
+      description: A step that the run's Pod took, in the order the Curator asked for them.
       properties:
         id:
           description: Unique within the run, `check-llm-1`, `check-llm-2`, ..., `extract-1`, ..., `transform-1`,
-            ..., `export-1`, ..., and `shutdown`, which ends every run finished after its Pod reported ready. Each action counts on its own, and a number can be
-            missing, taken by a request that was refused. `extract-1` is the extraction ODM queues itself; a
+            ..., `export-1`, ..., and `shutdown`, which ends every run finished after its Pod reported ready. Each action counts on its own.
+            `extract-1` is the extraction ODM starts itself; a
             Curator's extract steps are `extract-2` on.
           readOnly: true
           type: string
@@ -1118,7 +1118,7 @@ components:
         failure:
           description: |-
             The cause of a failed step that called the LLM, where the run's Pod can tell it; absent otherwise.
-            LLM_KEY_MISSING: the run's Curator had no usable credentials when the step started. LLM_KEY_REJECTED: the
+            LLM_KEY_MISSING: the run's Curator had no usable credentials when the step was asked for. LLM_KEY_REJECTED: the
             provider refused the key. LLM_MODEL_UNAVAILABLE: the provider does not know the model, or the key may
             not use it. LLM_UNREACHABLE: no answer from the provider. LLM_API_UNSUPPORTED: the step needs an API
             the provider does not speak, as transform needs OPENAI. A key saved since applies to the next step that
