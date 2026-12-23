@@ -508,7 +508,7 @@ paths:
 
         A cell expression object can be linked to one cell metadata object only.
 
-        The call needs Edit access to the target study and to the linked object (`sourceId`). For an object in no study, Edit access means that the user owns it.
+        The caller must have Edit access to the target study or, if the object isn't in any study, must own the object.
       operationId: createExpressionGroupCellGroupLink
       parameters:
         - description: The ID (accession) of the cell expression group object
