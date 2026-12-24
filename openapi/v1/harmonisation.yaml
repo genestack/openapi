@@ -205,7 +205,7 @@ paths:
           description: The run took the step. The returned value is the step.
         "400":
           content: {}
-          description: The run id is not a number, an invalid bucket name, no bucket given on a run started without one, no `path` for the first extraction, or feedback outside its limits.
+          description: The run id is not a number, an invalid bucket name, no `path` for the first extraction, or feedback outside its limits.
         "401":
           content: {}
           description: |-
