@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   description: |-
-    The LLMs ODM can call. LLM Providers Administrators set up the providers and their models. Each Curator saves
+    The LLMs ODM can call. LLM Providers Administrators set up the providers and their models. Each user saves
     LLM credentials of their own: a provider, one of its models and their API key, which ODM never returns.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -22,7 +22,7 @@ paths:
   /api/v1/llm/providers:
     get:
       description: |-
-        Returns the LLM providers, disabled ones included, each with its models, ordered by name. Curators choose from
+        Returns the LLM providers, disabled ones included, each with its models, ordered by name. Users choose from
         the enabled ones.
       operationId: listLlmProviders
       responses:
@@ -56,7 +56,7 @@ paths:
     post:
       description: |-
         Adds an LLM provider and its models, once the provider has each of them for `apiKey`: ODM looks them up there
-        first, which costs no tokens. The base URL is where ODM sends the API key of a Curator who chooses the provider,
+        first, which costs no tokens. The base URL is where ODM sends the API key of a user who chooses the provider,
         when they save it and in every Harmonise run of theirs, so only LLM Providers Administrators may add one.
       operationId: addLlmProvider
       requestBody:
@@ -103,10 +103,10 @@ paths:
     put:
       description: |-
         Replaces an LLM provider's name, API and models, and enables or disables it. Its id and base URL stay, so that
-        the keys Curators saved for it go to no other address. A provider cannot be deleted: disable it instead.
+        the keys users saved for it go to no other address. A provider cannot be deleted: disable it instead.
         A model it did not list before, and with another API every model, is looked up with `apiKey` first, as when a
         provider is added.
-        Curators who chose a provider that is disabled now, or a model it no longer lists, keep their credentials, but
+        Users who chose a provider that is disabled now, or a model it no longer lists, keep their credentials, but
         cannot start Harmonise runs until they choose again. Open runs take the change for their next step that calls
         the LLM.
       operationId: updateLlmProvider
@@ -270,7 +270,7 @@ components:
   schemas:
     LlmProvider:
       description: |-
-        An LLM provider Curators choose from, and its models. Its base URL receives the API keys of the Curators who
+        An LLM provider users choose from, and its models. Its base URL receives the API keys of the users who
         choose it.
       properties:
         id:
@@ -279,7 +279,7 @@ components:
           pattern: "^[a-z0-9-]+$"
           type: string
         name:
-          description: The name Curators see.
+          description: The name users see.
           maxLength: 128
           type: string
         api:
@@ -298,7 +298,7 @@ components:
           pattern: "^https://"
           type: string
         models:
-          description: The models Curators may choose, as the provider names them, in printable ASCII without
+          description: The models users may choose, as the provider names them, in printable ASCII without
             spaces. ODM returns them sorted.
           items:
             maxLength: 128
@@ -309,12 +309,12 @@ components:
           uniqueItems: true
         enabled:
           default: true
-          description: Whether Curators can choose the provider, and runs use it.
+          description: Whether users can choose the provider, and runs use it.
           type: boolean
         apiKey:
           description: |-
             A key for the provider, with which ODM looks its models up once: 1 to 1024 printable ASCII characters,
-            without spaces, once trimmed. ODM neither stores nor returns it, and Curators save keys of their own.
+            without spaces, once trimmed. ODM neither stores nor returns it, and users save keys of their own.
             Required to add a provider, and in an update that adds a model or changes the API; ignored in any other.
           format: password
           maxLength: 1024

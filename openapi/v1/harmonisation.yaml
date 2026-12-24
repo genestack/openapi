@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
   description: |-
-    Harmonise management: Curators start Harmonise runs, steer them one step at a time, and finish them.
-    Each run is a Pod that ODM starts, and that calls ODM with a token of the Curator who started it. A Curator sees
+    Harmonise management: users start Harmonise runs, steer them one step at a time, and finish them.
+    Each run is a Pod that ODM starts, and that calls ODM with a token of the user who started it. A user sees
     and steers only the runs they started. Runs are numbered 1, 2, 3, ... and kept for good: what a run did, its steps
     and what they found and imported, stays readable after the run is over and its Pod is gone, and who asked for what
     and when is recorded. A run's log is not ODM's: its Pod writes it to stderr, for the cluster's log collection.
 
-    A run calls an LLM with the credentials its Curator saved through the LLM API: a provider, a model and their
+    A run calls an LLM with the credentials its user saved through the LLM API: a provider, a model and their
     own API key.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
@@ -29,7 +29,7 @@ paths:
     get:
       description: |-
         Returns every run the user started, newest first, those that are over included, without the files their
-        steps stored and the Curator's feedback.
+        steps stored and the user's feedback.
       operationId: listHarmonisationRuns
       responses:
         "200":
@@ -368,7 +368,7 @@ paths:
   /api/v1/harmonisation/runs/{id}/steps/{stepId}/review:
     get:
       description: |-
-        Returns what the Curator reviews after an extract or a transform step: the JSON object the run's Pod sent,
+        Returns what the user reviews after an extract or a transform step: the JSON object the run's Pod sent,
         in the format `kind` names, whose JSON Schema the pipeline publishes. It never changes once the step has it,
         so it can be cached for good. The run's steps carry `reviewKind` once theirs exists.
       operationId: getHarmonisationRunStepReview
@@ -607,7 +607,7 @@ components:
   schemas:
     HarmonisationRun:
       description: |-
-        A Harmonise run: a Pod that applications started for the Curator, and steers one step at a time with calls
+        A Harmonise run: a Pod that applications started for the user, and steers one step at a time with calls
         to it, from any of its replicas. While the run is live, its status and steps are read from its Pod. Its record
         is kept in ClickHouse for good, and is what is read once the run is over and its Pod is gone. A restart of
         applications does not affect it.
@@ -621,7 +621,7 @@ components:
         status:
           description: |-
             PENDING until the run's Pod is ready and has started its first step; READY to take a step, RUNNING while it has one running;
-            FINISHING once the Curator finished it, or an export succeeded, until its Pod has shut down;
+            FINISHING once the user finished it, or an export succeeded, until its Pod has shut down;
             then FINISHED. FAILED when its Pod could not be created, died, went or ran past its deadline before it shut
             down, or reported what run_control.proto does not allow, or its shutdown step failed. FINISHED and FAILED
             are final.
@@ -635,7 +635,7 @@ components:
           readOnly: true
           type: string
         startedBy:
-          description: E-mail of the Curator who started the run, the only user who sees and steers it.
+          description: E-mail of the user who started the run, the only user who sees and steers it.
           readOnly: true
           type: string
         createdAt:
@@ -676,8 +676,8 @@ components:
           readOnly: true
           type: boolean
         steps:
-          description: The steps the Curator asked for, in order; the shutdown step last once a run whose Pod reported ready is finished.
-            In run lists, without the files their steps stored and the Curator's feedback.
+          description: The steps the user asked for, in order; the shutdown step last once a run whose Pod reported ready is finished.
+            In run lists, without the files their steps stored and the user's feedback.
           items:
             $ref: "#/components/schemas/HarmonisationRunStep"
           readOnly: true
@@ -697,7 +697,7 @@ components:
       example:
         id: 42
         status: READY
-        startedBy: curator@example.com
+        startedBy: user@example.com
         createdAt: "2026-10-24T17:19:08Z"
         readyAt: "2026-10-24T17:19:11.204Z"
         bucket: bio-test-data
@@ -746,13 +746,13 @@ components:
         - psoriasis vs healthy
         - GEO GSE127696
     HarmonisationRunStep:
-      description: A step that the run's Pod took, in the order the Curator asked for them.
+      description: A step that the run's Pod took, in the order the user asked for them.
       properties:
         id:
           description: Unique within the run, `extract-1`, `extract-2`, ..., `transform-1`,
             ..., `export-1`, ..., and `shutdown`, which ends every run finished after its Pod reported ready. Each action counts on its own.
             `extract-1` is the extraction ODM starts itself; a
-            Curator's extract steps are `extract-2` on.
+            user's extract steps are `extract-2` on.
           readOnly: true
           type: string
         action:
@@ -789,7 +789,7 @@ components:
         failure:
           description: |-
             The cause of a failed step that called the LLM, where the run's Pod can tell it; absent otherwise.
-            LLM_KEY_MISSING: the run's Curator had no usable credentials when the step was asked for. LLM_KEY_REJECTED: the
+            LLM_KEY_MISSING: the run's user had no usable credentials when the step was asked for. LLM_KEY_REJECTED: the
             provider refused the key. LLM_MODEL_UNAVAILABLE: the provider does not know the model, or the key may
             not use it. LLM_UNREACHABLE: no answer from the provider. LLM_API_UNSUPPORTED: the step needs an API
             the provider does not speak, as transform needs OPENAI. A key saved since applies to the next step that
@@ -826,12 +826,12 @@ components:
           readOnly: true
           type: string
         basedOn:
-          description: The attempt a transform or an export step is built on, the one the Curator approved, e.g.
+          description: The attempt a transform or an export step is built on, the one the user approved, e.g.
             `extract-2` for a transform, `transform-1` for an export.
           readOnly: true
           type: string
         revises:
-          description: The attempt of the same phase an extract or a transform step revises with the Curator's
+          description: The attempt of the same phase an extract or a transform step revises with the user's
             feedback; absent for the first attempt of a phase.
           readOnly: true
           type: string
@@ -846,7 +846,7 @@ components:
           type: string
         review:
           description: |-
-            Where the Curator's review of a successful extract or transform step stands, as ODM computes it.
+            Where the user's review of a successful extract or transform step stands, as ODM computes it.
             AWAITING: nothing has been asked on it yet. APPROVED: a later step is built on it (`basedOn`).
             CHANGES_REQUESTED: a later step's feedback names it. When both happened, the latest wins. Absent for
             other steps.
@@ -956,7 +956,7 @@ components:
       example:
         templateId: public_studies
     HarmonisationFeedback:
-      description: The Curator's request for changes to an attempt, which the step that carries it runs again.
+      description: The user's request for changes to an attempt, which the step that carries it runs again.
       properties:
         attemptStepId:
           description: The attempt reviewed, a successful step of the same phase, e.g. `extract-1`.
@@ -977,7 +977,7 @@ components:
         - context: field:Sample.Disease
           comment: Map `diagnosis` here, not `condition`.
     HarmonisationComment:
-      description: One comment of the Curator's feedback.
+      description: One comment of the user's feedback.
       properties:
         context:
           description: What the comment is about, as `<kind>:<ref>` free text, e.g. `object:samples` or
@@ -992,7 +992,7 @@ components:
       - comment
       type: object
     HarmonisationStepReview:
-      description: What the Curator reviews after an extract or a transform step.
+      description: What the user reviews after an extract or a transform step.
       properties:
         stepId:
           readOnly: true
