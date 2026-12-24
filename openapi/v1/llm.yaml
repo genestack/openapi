@@ -55,7 +55,8 @@ paths:
       summary: List the LLM providers.
     post:
       description: |-
-        Adds an LLM provider and its models. Its base URL is where ODM sends the API key of a Curator who chooses it,
+        Adds an LLM provider and its models, once the provider has each of them for `apiKey`: ODM looks them up there
+        first, which costs no tokens. The base URL is where ODM sends the API key of a Curator who chooses the provider,
         when they save it and in every Harmonise run of theirs, so only LLM Providers Administrators may add one.
       operationId: addLlmProvider
       requestBody:
@@ -73,7 +74,9 @@ paths:
           description: The provider was added. The returned value is the provider.
         "400":
           content: {}
-          description: An invalid id, name, API, base URL or model.
+          description: |-
+            An invalid id, name, API, base URL, model or API key, no API key, or a provider that did not answer, refused
+            the key or does not have a model for it.
         "401":
           content: {}
           description: |-
@@ -101,6 +104,8 @@ paths:
       description: |-
         Replaces an LLM provider's name, API and models, and enables or disables it. Its id and base URL stay, so that
         the keys Curators saved for it go to no other address. A provider cannot be deleted: disable it instead.
+        A model it did not list before, and with another API every model, is looked up with `apiKey` first, as when a
+        provider is added.
         Curators who chose a provider that is disabled now, or a model it no longer lists, keep their credentials, but
         cannot start Harmonise runs until they choose again. Open runs take the change for their next step that calls
         the LLM.
@@ -127,7 +132,9 @@ paths:
           description: The provider was updated. The returned value is the provider.
         "400":
           content: {}
-          description: An invalid name, API or model, or an id or base URL in the body that is not the provider's.
+          description: |-
+            An invalid name, API, model or API key, an id or base URL in the body that is not the provider's, no API key
+            where one is needed, or a provider that did not answer, refused the key or does not have a model for it.
         "401":
           content: {}
           description: |-
@@ -304,6 +311,16 @@ components:
           default: true
           description: Whether Curators can choose the provider, and runs use it.
           type: boolean
+        apiKey:
+          description: |-
+            A key for the provider, with which ODM looks its models up once: 1 to 1024 printable ASCII characters,
+            without spaces, once trimmed. ODM neither stores nor returns it, and Curators save keys of their own.
+            Required to add a provider, and in an update that adds a model or changes the API; ignored in any other.
+          format: password
+          maxLength: 1024
+          minLength: 1
+          type: string
+          writeOnly: true
         updatedAt:
           description: When the provider was last added or changed, ISO 8601 in UTC.
           readOnly: true
