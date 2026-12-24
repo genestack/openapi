@@ -79,6 +79,18 @@ tasks {
             "packageVersion" to openApiVersion
 //            "disallowAdditionalPropertiesIfNotPresent" to "true"
         )
+        // The generator does not send the body of a DELETE request in the R client. DELETE /api/v1/studies/{id}/access
+        // needs it. If a new version of the generator changes this code, the build fails: then examine whether the
+        // client sends the body, and update or remove this block.
+        val apiClient = file("$rootDir/generated/r/R/api_client.R")
+        doLast {
+            val source = apiClient.readText()
+            val withoutBody = "httr::DELETE(url, query = query_params, headers, http_timeout,"
+            check(source.split(withoutBody).size == 3) { "Cannot add the body to the DELETE requests of $apiClient" }
+            apiClient.writeText(
+                source.replace(withoutBody, "httr::DELETE(url, query = query_params, headers, body = body, http_timeout,")
+            )
+        }
     }
     val generateAll by registering(GradleBuild::class) {
         file("$rootDir/generated").deleteRecursively()

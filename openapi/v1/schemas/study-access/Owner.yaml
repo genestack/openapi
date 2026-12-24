@@ -1,0 +1,9 @@
+description: The study owner, who has full access to the study. `GET` returns it. Requests ignore it.
+properties:
+  email:
+    example: lena.novak@example.com
+    type: string
+  name:
+    example: Lena Novak
+    type: string
+type: object

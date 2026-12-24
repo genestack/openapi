@@ -1,0 +1,315 @@
+openapi: 3.1.0
+info:
+  description: |-
+    These API endpoints let the study owner manage access to a study: list who has access, and grant, change and revoke the access of groups and users.
+
+    If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
+
+    To try out calls on this page:
+
+    1. If you are not signed in to ODM in this browser, click the 'Authorize' button below and enter your API token.
+    2. Scroll to the 'Parameters' section of the method you wish to try out and click the 'Try it out' button.
+    3. Enter the parameter values you wish to try.
+    4. Scroll to the bottom of the Parameters section and click the 'Execute' bar that appears.
+
+    The server response appears in the section that follows.
+  title: ODM API
+  version: default-released
+tags:
+- name: Study access
+paths:
+  /api/v1/studies/{id}/access:
+    parameters:
+    - $ref: "#/components/parameters/StudyId"
+    get:
+      description: |-
+        Returns the study owner, and the groups and users with access to the study. Each group and user has its access level and export permission.
+
+        ODM sorts `groups` by group name and `users` by user name, alphabetically and case-insensitively. If only the owner has access, both arrays are empty.
+
+        You can send the response as the request body of `PUT` (the `owner` field and the `name`, `memberCount`, `deactivated` and `lastChanged` attributes of groups and users are ignored).
+      operationId: getStudyAccess
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                shared:
+                  summary: A study shared with two groups and one user
+                  value:
+                    owner:
+                      email: lena.novak@example.com
+                      name: Lena Novak
+                    groups:
+                    - accession: GSG000001
+                      name: All users
+                      memberCount: 240
+                      access: VIEW
+                      allowExport: false
+                      lastChanged: null
+                    - accession: GSG000010
+                      name: Clinical team
+                      memberCount: 18
+                      access: EDIT
+                      allowExport: true
+                      lastChanged: "2026-12-02T10:15:30Z"
+                    users:
+                    - email: kim.lee@example.com
+                      name: Kim Lee
+                      deactivated: false
+                      access: VIEW
+                      allowExport: false
+                      lastChanged: "2026-12-03T08:00:00Z"
+                notShared:
+                  summary: A study that is not shared
+                  value:
+                    owner:
+                      email: lena.novak@example.com
+                      name: Lena Novak
+                    groups: []
+                    users: []
+              schema:
+                $ref: "#/components/schemas/StudyAccess"
+          description: The request was successful. The returned value is the owner of the study, and the groups and users that have access to it.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/NotOwner"
+        "404":
+          $ref: "#/components/responses/StudyNotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      summary: List who has access to a study
+      tags:
+      - Study access
+    post:
+      description: |-
+        Grants access to groups and users that have no access yet. Each group and user gets its own access level and export permission.
+
+        The owner can grant access to the groups they are a member of, and to active users other than themselves.
+
+        If a group or user already has access, ODM returns `409`. To change existing access, use `PUT`.
+
+        ODM checks every group and user in the request first. If any of them fails a check, ODM returns the error and grants no access.
+      operationId: addStudyAccess
+      requestBody:
+        content:
+          application/json:
+            example:
+              groups:
+              - accession: GSG000020
+                access: EDIT
+                allowExport: true
+              users:
+              - email: ana.diaz@example.com
+                access: VIEW
+                allowExport: false
+            schema:
+              $ref: "#/components/schemas/AccessRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                groups:
+                - accession: GSG000020
+                  name: Biomarker team
+                  memberCount: 5
+                  access: EDIT
+                  allowExport: true
+                  lastChanged: "2026-12-07T12:00:00Z"
+                users:
+                - email: ana.diaz@example.com
+                  name: Ana Diaz
+                  deactivated: false
+                  access: VIEW
+                  allowExport: false
+                  lastChanged: "2026-12-07T12:00:00Z"
+              schema:
+                $ref: "#/components/schemas/AccessList"
+          description: The request was successful. The returned value is the groups and users of the request with their new access.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/NotOwner"
+        "404":
+          $ref: "#/components/responses/StudyNotFound"
+        "409":
+          content: {}
+          description: A group or user in the request already has access to the study. ODM grants no access.
+        "500":
+          $ref: "#/components/responses/ServerError"
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      summary: Grant access to a study
+      tags:
+      - Study access
+    put:
+      description: |-
+        Replaces the access level and export permission of groups and users that already have access.
+
+        ODM does not modify a group or user whose values stay the same, and records no audit event for it.
+
+        ODM does not change the access of a deactivated user.
+
+        If a group or user has no access, ODM returns `404`. To grant new access, use `POST`.
+
+        ODM checks every group and user in the request first. If any of them fails a check, ODM returns the error and changes nothing.
+      operationId: changeStudyAccess
+      requestBody:
+        content:
+          application/json:
+            example:
+              groups:
+              - accession: GSG000010
+                access: EDIT
+                allowExport: false
+              users:
+              - email: kim.lee@example.com
+                access: EDIT
+                allowExport: false
+            schema:
+              $ref: "#/components/schemas/AccessRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                groups:
+                - accession: GSG000010
+                  name: Clinical team
+                  memberCount: 18
+                  access: EDIT
+                  allowExport: false
+                  lastChanged: "2026-12-07T12:05:00Z"
+                users:
+                - email: kim.lee@example.com
+                  name: Kim Lee
+                  deactivated: false
+                  access: EDIT
+                  allowExport: false
+                  lastChanged: "2026-12-07T12:05:00Z"
+              schema:
+                $ref: "#/components/schemas/AccessList"
+          description: The request was successful. The returned value is the groups and users of the request with their access.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/NotOwner"
+        "404":
+          $ref: "#/components/responses/NoAccess"
+        "500":
+          $ref: "#/components/responses/ServerError"
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      summary: Change access to a study
+      tags:
+      - Study access
+    delete:
+      description: |-
+        Revokes the access of groups and users, deactivated users included.
+
+        The members of a group keep the access they have through other groups or through personal access.
+
+        If a group or user has no access, ODM returns `404`.
+
+        ODM checks every group and user in the request first. If any of them fails a check, ODM returns the error and revokes nothing.
+      operationId: revokeStudyAccess
+      requestBody:
+        content:
+          application/json:
+            example:
+              groups:
+              - GSG000010
+              users:
+              - kim.lee@example.com
+            schema:
+              $ref: "#/components/schemas/RevokeAccessRequest"
+        required: true
+      responses:
+        "204":
+          description: The access was revoked. No data is returned.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/NotOwner"
+        "404":
+          $ref: "#/components/responses/NoAccess"
+        "500":
+          $ref: "#/components/responses/ServerError"
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      summary: Revoke access to a study
+      tags:
+      - Study access
+components:
+  parameters:
+    StudyId:
+      description: Unique identifier (accession) of the study.
+      in: path
+      name: id
+      required: true
+      schema:
+        example: GSF000123
+        type: string
+  responses:
+    BadRequest:
+      content: {}
+      description: Invalid data in the request. See the error message for details.
+    Unauthorized:
+      content: {}
+      description: |-
+        User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+         or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+    NotOwner:
+      content: {}
+      description: Access denied. Only the study owner can manage access to the study.
+    StudyNotFound:
+      content: {}
+      description: No study exists with the given ID.
+    NoAccess:
+      content: {}
+      description: No study exists with the given ID, or a group or user in the request has no access to the study.
+    ServerError:
+      content: {}
+      description: "An internal server error occurred. This indicates an unexpected\
+        \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+        \ including the error details."
+  schemas:
+    Owner:
+      $ref: "./schemas/study-access/Owner.yaml"
+    GroupAccess:
+      $ref: "./schemas/study-access/GroupAccess.yaml"
+    UserAccess:
+      $ref: "./schemas/study-access/UserAccess.yaml"
+    AccessList:
+      $ref: "./schemas/study-access/AccessList.yaml"
+    StudyAccess:
+      $ref: "./schemas/study-access/StudyAccess.yaml"
+    AccessRequest:
+      $ref: "./schemas/study-access/AccessRequest.yaml"
+    RevokeAccessRequest:
+      $ref: "./schemas/study-access/RevokeAccessRequest.yaml"
+  securitySchemes:
+    Access-token:
+      in: header
+      name: Authorization
+      type: apiKey
+    Genestack-API-Token:
+      in: header
+      name: Genestack-API-Token
+      type: apiKey
