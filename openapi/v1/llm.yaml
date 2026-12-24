@@ -229,9 +229,9 @@ paths:
       summary: Save the user's LLM credentials.
     delete:
       description: |-
-        Deletes the user's LLM credentials. An open Harmonise run's next check-llm or transform step then fails with
-        LLM_KEY_MISSING, and its next extract plans by file names only; the user cannot start another run until
-        they save new ones.
+        Deletes the user's LLM credentials. An open Harmonise run's next transform step then fails with
+        LLM_KEY_MISSING, and its next extract reads no xlsx, docx or PDF file and draws no entity schema; the user
+        cannot start another run until they save new ones.
       operationId: deleteLlmCredentials
       responses:
         "204":
@@ -284,7 +284,7 @@ components:
           type: string
         baseUrl:
           description: The root of the provider's API, https and without a version, e.g. https://api.anthropic.com.
-            The run's Pod appends the API's own paths, such as /v1/models/<model>. No user info, query or fragment.
+            ODM and the run's Pod append the API's own paths, such as /v1/models/<model>. No user info, query or fragment.
             Fixed once the provider is added.
           format: uri
           maxLength: 512
@@ -336,7 +336,7 @@ components:
           type: string
         status:
           description: |-
-            USABLE: Harmonise runs can start with them. PROVIDER_DISABLED or MODEL_REMOVED: an LLM Providers
+            USABLE: Harmonise runs can start with them, if the provider still accepts the key. PROVIDER_DISABLED or MODEL_REMOVED: an LLM Providers
             Administrator disabled the provider or removed the model since, and the user cannot start a run until they
             choose again, or the provider is enabled again.
           enum:

@@ -66,7 +66,8 @@ paths:
     post:
       description: |-
         Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
-        Pod is ready and has started the run's first step. The user needs usable LLM credentials to start it, and each step that calls the LLM
+        Pod is ready and has started the run's first step. The user needs usable LLM credentials to start it,
+        which ODM checks with their provider first, as when they are saved. Each step that calls the LLM
         takes them as they are when it is asked for: credentials saved later apply to the next such step. For each
         export step, ODM issues an API token of the user's in the request that asks for it, named
         after the run and the step, which the Pod calls ODM with; the run's tokens are deleted once it is over. The request names the dataset folder
@@ -100,8 +101,9 @@ paths:
           description: Only curator users are allowed to access this API.
         "409":
           content: {}
-          description: "The user has no usable LLM credentials: none are saved, their provider is disabled, or\
-            \ their model is no longer offered. Save them on the Profile page."
+          description: "The user has no usable LLM credentials: none are saved, their provider is disabled,\
+            \ or their model is no longer offered: save them on the Profile page. Or the provider refuses the key,\
+            \ does not have the model, or does not answer."
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
@@ -167,62 +169,6 @@ paths:
       tags:
       - Harmonisation
       summary: Retrieve a Harmonise run.
-  /api/v1/harmonisation/runs/{id}/check-llm:
-    post:
-      description: |-
-        Queues a check-llm step on a READY or RUNNING run, after the steps asked for before: the run's Pod checks
-        its LLM credentials with one request that costs no tokens, the provider's lookup of the model. The step
-        SUCCEEDED, or FAILED with a `failure` that names the cause. It checks the credentials the user has saved
-        when they ask for it.
-      operationId: checkHarmonisationRunLlm
-      parameters:
-      - description: Id of the run.
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          minimum: 1
-          type: integer
-      responses:
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HarmonisationRunStep"
-          description: The step was queued. The returned value is the step.
-        "400":
-          content: {}
-          description: The run id is not a number.
-        "401":
-          content: {}
-          description: |-
-            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
-             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
-        "404":
-          content: {}
-          description: No run with this id, or not one the user started.
-        "409":
-          content: {}
-          description: The run cannot take a step. It is not ready yet, or it is finished.
-        "503":
-          content: {}
-          description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
-            be reached or refused the request, or the run's Pod does not answer; try again.
-        "500":
-          content: {}
-          description: "An internal server error occurred. This indicates an unexpected\
-            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
-            \ including the error details."
-      security:
-      - Access-token: []
-      - Genestack-API-Token: []
-      tags:
-      - Harmonisation
-      summary: Check a Harmonise run's LLM credentials.
   /api/v1/harmonisation/runs/{id}/extract:
     post:
       description: |-
@@ -605,8 +551,8 @@ paths:
   /api/v1/harmonisation/runs/{id}/finish:
     post:
       description: |-
-        Finishes a run the user started: it shuts down after the step in progress, the steps not started yet are
-        skipped, and its Pod is deleted once it has answered its shutdown step. The run is FINISHING until then, then
+        Finishes a run the user started: it shuts down after the step in progress, and its Pod is
+        deleted once it has answered its shutdown step. The run is FINISHING until then, then
         FINISHED. A run whose Pod has not reported ready gets no shutdown step: its Pod is deleted at once, and the
         run is FINISHED, with the reason `Finished before its Pod was ready`. Finishing a run again, or a run that is over, returns it unchanged. A run has no cancel: a step in
         progress runs to its end. The Pod's deadline, which bounds the whole run once its Pod runs, also ends a step,
@@ -674,7 +620,7 @@ components:
           type: integer
         status:
           description: |-
-            PENDING until the run's Pod is ready and has started its first step; READY to take a step, RUNNING while it has one running or queued;
+            PENDING until the run's Pod is ready and has started its first step; READY to take a step, RUNNING while it has one running;
             FINISHING once the Curator finished it, or an export succeeded, until its Pod has shut down;
             then FINISHED. FAILED when its Pod could not be created, died, went or ran past its deadline before it shut
             down, or reported what run_control.proto does not allow, or its shutdown step failed. FINISHED and FAILED
@@ -803,7 +749,7 @@ components:
       description: A step that the run's Pod took, in the order the Curator asked for them.
       properties:
         id:
-          description: Unique within the run, `check-llm-1`, `check-llm-2`, ..., `extract-1`, ..., `transform-1`,
+          description: Unique within the run, `extract-1`, `extract-2`, ..., `transform-1`,
             ..., `export-1`, ..., and `shutdown`, which ends every run finished after its Pod reported ready. Each action counts on its own.
             `extract-1` is the extraction ODM starts itself; a
             Curator's extract steps are `extract-2` on.
@@ -811,7 +757,6 @@ components:
           type: string
         action:
           enum:
-          - check-llm
           - extract
           - transform
           - export
@@ -820,7 +765,7 @@ components:
           type: string
         status:
           description: PENDING and RUNNING are not final. FAILED also when the run's Pod failed while the step was
-            running. SKIPPED never ran, as the run was finished, or failed, before its turn.
+            running. SKIPPED never ran, as a `shutdown` that waited when the run failed.
           enum:
           - PENDING
           - RUNNING
