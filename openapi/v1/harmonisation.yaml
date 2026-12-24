@@ -100,8 +100,8 @@ paths:
           description: Only curator users are allowed to access this API.
         "409":
           content: {}
-          description: "The user has no usable LLM credentials: none are saved, or their provider or model is no\
-            \ longer offered. Save them on the Profile page."
+          description: "The user has no usable LLM credentials: none are saved, their provider is disabled, or\
+            \ their model is no longer offered. Save them on the Profile page."
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
