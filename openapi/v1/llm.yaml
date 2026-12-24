@@ -55,8 +55,8 @@ paths:
       summary: List the LLM providers.
     post:
       description: |-
-        Adds an LLM provider and its models. Its base URL is where every Harmonise run of a Curator who chooses it
-        sends their API key, so only LLM Providers Administrators may add one.
+        Adds an LLM provider and its models. Its base URL is where ODM sends the API key of a Curator who chooses it,
+        when they save it and in every Harmonise run of theirs, so only LLM Providers Administrators may add one.
       operationId: addLlmProvider
       requestBody:
         content:
@@ -187,8 +187,8 @@ paths:
     put:
       description: |-
         Saves the user's LLM credentials, replacing any saved before. The provider and model must be ones an
-        LLM Providers Administrator set up. Saving makes no call to the provider: a Harmonise run's check-llm step
-        does. Open runs take them for their next step that calls the LLM.
+        LLM Providers Administrator set up. ODM first looks the model up at the provider with the key, which costs no
+        tokens, and saves nothing unless the provider has it. Open runs take them for their next step that calls the LLM.
       operationId: saveLlmCredentials
       requestBody:
         content:
@@ -206,7 +206,8 @@ paths:
         "400":
           content: {}
           description: "An unknown or disabled provider, a model it does not list, or an invalid key, or no key where one\
-            \ is needed: with none saved, or with another provider."
+            \ is needed: with none saved, or with another provider. Or the provider refuses the key, does not have the\
+            \ model, or does not answer."
         "401":
           content: {}
           description: |-
@@ -262,8 +263,8 @@ components:
   schemas:
     LlmProvider:
       description: |-
-        An LLM provider Curators choose from, and its models. A Harmonise run of a Curator who chose it sends
-        their API key to its base URL.
+        An LLM provider Curators choose from, and its models. Its base URL receives the API keys of the Curators who
+        choose it.
       properties:
         id:
           description: Chosen when the provider is added, and fixed after; an update carries its path's id.
