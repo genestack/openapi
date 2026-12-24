@@ -8,7 +8,7 @@ info:
     and when is recorded. A run's log is not ODM's: its Pod writes it to stderr, for the cluster's log collection.
 
     A run calls an LLM with the credentials its Curator saved: a provider, a model and their own API key, which
-    ODM never returns. Harmonisation Administrators set up the providers and models Curators choose from.
+    ODM never returns. LLM Providers Administrators set up the providers and models Curators choose from.
 
     If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
 
@@ -678,7 +678,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users and Harmonisation Administrators are allowed to access this API.
+          description: Only curator users and LLM Providers Administrators are allowed to access this API.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -693,7 +693,7 @@ paths:
     post:
       description: |-
         Adds an LLM provider and its models. Its base URL is where every run of a Curator who chooses it sends
-        their API key, so only Harmonisation Administrators may add one.
+        their API key, so only LLM Providers Administrators may add one.
       operationId: addHarmonisationLlmProvider
       requestBody:
         content:
@@ -718,7 +718,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only Harmonisation Administrators are allowed to change LLM providers.
+          description: Only LLM Providers Administrators are allowed to change LLM providers.
         "409":
           content: {}
           description: A provider with this id exists already.
@@ -769,7 +769,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only Harmonisation Administrators are allowed to change LLM providers.
+          description: Only LLM Providers Administrators are allowed to change LLM providers.
         "404":
           content: {}
           description: No provider with this id.
@@ -808,7 +808,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only Harmonisation Administrators are allowed to change LLM providers.
+          description: Only LLM Providers Administrators are allowed to change LLM providers.
         "404":
           content: {}
           description: No provider with this id.
@@ -859,8 +859,8 @@ paths:
       summary: Retrieve the user's LLM credentials.
     put:
       description: |-
-        Saves the user's LLM credentials, replacing any saved before. The provider and model must be ones a
-        Harmonisation Administrator set up. Saving makes no call to the provider: a run's check-llm step does. Open
+        Saves the user's LLM credentials, replacing any saved before. The provider and model must be ones an
+        LLM Providers Administrator set up. Saving makes no call to the provider: a run's check-llm step does. Open
         runs take them for their next step that calls the LLM.
       operationId: saveHarmonisationLlmCredentials
       requestBody:
@@ -1412,7 +1412,7 @@ components:
           type: string
         status:
           description: |-
-            USABLE: runs can start with them. PROVIDER_REMOVED or MODEL_REMOVED: a Harmonisation Administrator
+            USABLE: runs can start with them. PROVIDER_REMOVED or MODEL_REMOVED: an LLM Providers Administrator
             removed the provider or the model since, and the user cannot start a run until they choose again.
           enum:
           - USABLE
@@ -1439,7 +1439,7 @@ components:
       description: The LLM credentials a user saves.
       properties:
         provider:
-          description: Id of a provider a Harmonisation Administrator set up.
+          description: Id of a provider an LLM Providers Administrator set up.
           type: string
         model:
           description: One of that provider's models.
