@@ -79,17 +79,35 @@ tasks {
             "packageVersion" to openApiVersion
 //            "disallowAdditionalPropertiesIfNotPresent" to "true"
         )
-        // The generator does not send the body of a DELETE request in the R client. DELETE /api/v1/studies/{id}/access
-        // needs it. If a new version of the generator changes this code, the build fails: then examine whether the
-        // client sends the body, and update or remove this block.
-        val apiClient = file("$rootDir/generated/r/R/api_client.R")
+        // DELETE /api/v1/studies/{id}/access needs a JSON body, and the generated R client has two problems with it:
+        // - It does not send the body of a DELETE request and its content type.
+        // - It writes an array of one string as a string, for example {"groups":"GSG000010"}.
+        // If a new version of the generator changes this code, the build fails: then examine whether the client sends
+        // the correct request, and update or remove this block.
+        val rSources = file("$rootDir/generated/r/R")
         doLast {
-            val source = apiClient.readText()
-            val withoutBody = "httr::DELETE(url, query = query_params, headers, http_timeout,"
-            check(source.split(withoutBody).size == 3) { "Cannot add the body to the DELETE requests of $apiClient" }
-            apiClient.writeText(
-                source.replace(withoutBody, "httr::DELETE(url, query = query_params, headers, body = body, http_timeout,")
+            fun replaceCode(fileName: String, old: String, new: String, count: Int) {
+                val source = rSources.resolve(fileName)
+                val text = source.readText()
+                check(text.split(old).size == count + 1) { "Cannot correct the DELETE requests in $source" }
+                source.writeText(text.replace(old, new))
+            }
+            replaceCode(
+                "api_client.R",
+                "httr::DELETE(url, query = query_params, headers, http_timeout,",
+                "httr::DELETE(url, query = query_params, headers, body = body,\n" +
+                    "                       httr::content_type(\"application/json\"), http_timeout,",
+                count = 2
             )
+            listOf("groups", "users").forEach {
+                // Without unname(), a named vector becomes a JSON object
+                replaceCode(
+                    "revoke_access_request.R",
+                    "[[\"$it\"]] <-\n          self\$`$it`\n",
+                    "[[\"$it\"]] <-\n          as.list(unname(self\$`$it`))\n",
+                    count = 1
+                )
+            }
         }
     }
     val generateAll by registering(GradleBuild::class) {
