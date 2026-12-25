@@ -7455,8 +7455,8 @@ paths:
       deprecated: true
       description: This endpoint publishes information from drafts and creates new
         metadata versions for the specified study and all associated objects. The
-        version name is set to "Auto-published by API call". Only curators with access
-        to the specified studies can use this method.
+        version name is set to "Auto-published by API call". Requires edit access
+        to the study.
       operationId: publishStudyByAccessionAsCurator
       parameters:
       - description: Supply the accession of the study to be published
@@ -7485,7 +7485,10 @@ paths:
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Forbidden
+          description: The user has no edit access to the study.
+        "404":
+          content: {}
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -7501,6 +7504,7 @@ paths:
   /api/v1/as-curator/integration/studies/{id}/validation-summary:
     get:
       deprecated: true
+      description: Requires edit access to the study.
       operationId: getStudyValidationSummary
       parameters:
       - description: Unique identifier (accession) of the object.
@@ -7521,6 +7525,12 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: The user has no edit access to the study.
+        "404":
+          content: {}
+          description: No object exists with the given ID, or the user has no access to it.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
