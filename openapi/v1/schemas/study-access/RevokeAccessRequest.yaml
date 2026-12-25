@@ -1,0 +1,17 @@
+description: The request must name at least one group or user.
+properties:
+  groups:
+    description: The accessions of the groups.
+    example:
+    - GSG000010
+    items:
+      type: string
+    type: array
+  users:
+    description: The email addresses of the users.
+    example:
+    - kim.lee@example.com
+    items:
+      type: string
+    type: array
+type: object
