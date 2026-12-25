@@ -283,8 +283,8 @@ components:
           maxLength: 128
           type: string
         api:
-          description: The API a Harmonise run's Pod speaks to the provider. OPENAI also covers endpoints
-            compatible with OpenAI's API.
+          description: The provider's API. OPENAI also covers endpoints compatible with OpenAI's API. Harmonise
+            runs call an LLM over OPENAI only.
           enum:
           - ANTHROPIC
           - OPENAI

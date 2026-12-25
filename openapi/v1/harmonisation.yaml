@@ -177,9 +177,9 @@ paths:
         first extraction is started by ODM on the folder the start named, once the Pod is ready; one asked for here
         names the folder in `path`, and `bucket` defaults to the run's bucket. Changes to an
         extraction name it in `feedback.attemptStepId`, which must be the latest successful extract step: the new
-        attempt reads the same bucket and path again, unless the request gives others. ODM keeps the comments with
-        the step, and the run does not use them. Once a transform step has succeeded, the run takes no more extract
-        steps: to extract again, start a new run.
+        attempt reads the copy the run made of the same folder, unless the request gives another. ODM keeps the
+        comments with the step, and the run does not use them. Once a transform step has succeeded, the run takes no
+        more extract steps: to extract again, start a new run.
       operationId: extractInHarmonisationRun
       parameters:
       - description: Id of the run.
