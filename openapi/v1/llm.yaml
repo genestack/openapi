@@ -1,0 +1,415 @@
+openapi: 3.1.0
+info:
+  description: |-
+    The LLMs ODM can call. LLM Providers Administrators set up the providers and their models. Each user saves
+    LLM credentials of their own: a provider, one of its models and their API key, which ODM never returns.
+
+    If you are signed in to ODM in this browser, you can try out calls on this page straight away. To call the API from anywhere else, such as a script, you need an API token. API tokens can be obtained under your profile in ODM.
+
+    To try out calls on this page:
+
+    1. If you are not signed in to ODM in this browser, click the 'Authorize' button below and enter your API token.
+    2. Scroll to the 'Parameters' section of the method you wish to try out and click the 'Try it out' button.
+    3. Enter the parameter values you wish to try.
+    4. Scroll to the bottom of the Parameters section and click the 'Execute' bar that appears.
+
+    The server response appears in the section that follows.
+  title: LLM API
+  version: default-released
+tags:
+- name: LLM
+paths:
+  /api/v1/llm/providers:
+    get:
+      description: |-
+        Returns the LLM providers, disabled ones included, each with its models, ordered by name. Users choose from
+        the enabled ones.
+      operationId: listLlmProviders
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/LlmProvider"
+                type: array
+          description: The request was successful. The returned value is a list of providers.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users and LLM Providers Administrators are allowed to access this API.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: List the LLM providers.
+    post:
+      description: |-
+        Adds an LLM provider and its models, once the provider has each of them for `apiKey`: ODM looks them up there
+        first, which costs no tokens. The base URL is where ODM sends the API key of a user who chooses the provider,
+        when they save it and in every Harmonise run of theirs, so only LLM Providers Administrators may add one.
+      operationId: addLlmProvider
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LlmProvider"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmProvider"
+          description: The provider was added. The returned value is the provider.
+        "400":
+          content: {}
+          description: |-
+            An invalid id, name, API, base URL, model or API key, no API key, or a provider that did not answer, refused
+            the key or does not have a model for it.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only LLM Providers Administrators are allowed to change LLM providers.
+        "409":
+          content: {}
+          description: A provider with this id exists already, enabled or disabled.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: Add an LLM provider.
+  /api/v1/llm/providers/{id}:
+    put:
+      description: |-
+        Replaces an LLM provider's name, API and models, and enables or disables it. Its id and base URL stay, so that
+        the keys users saved for it go to no other address. A provider cannot be deleted: disable it instead.
+        A model it did not list before, and with another API every model, is looked up with `apiKey` first, as when a
+        provider is added.
+        Users who chose a provider that is disabled now, or a model it no longer lists, keep their credentials, but
+        cannot start Harmonise runs until they choose again. Open runs take the change for their next step that calls
+        the LLM.
+      operationId: updateLlmProvider
+      parameters:
+      - description: Id of the provider.
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LlmProvider"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmProvider"
+          description: The provider was updated. The returned value is the provider.
+        "400":
+          content: {}
+          description: |-
+            An invalid name, API, model or API key, an id or base URL in the body that is not the provider's, no API key
+            where one is needed, or a provider that did not answer, refused the key or does not have a model for it.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only LLM Providers Administrators are allowed to change LLM providers.
+        "404":
+          content: {}
+          description: No provider with this id.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: Update an LLM provider.
+  /api/v1/llm/credentials:
+    get:
+      description: |-
+        Returns the user's LLM credentials, without the key, which ODM never returns.
+      operationId: getLlmCredentials
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmCredentials"
+          description: The request was successful. The returned value is the user's credentials.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users are allowed to access this API.
+        "404":
+          content: {}
+          description: The user has no LLM credentials saved.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: Retrieve the user's LLM credentials.
+    put:
+      description: |-
+        Saves the user's LLM credentials, replacing any saved before. The provider and model must be ones an
+        LLM Providers Administrator set up. ODM first looks the model up at the provider with the key, which costs no
+        tokens, and saves nothing unless the provider has it. Open runs take them for their next step that calls the LLM.
+      operationId: saveLlmCredentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LlmCredentialsUpdate"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmCredentials"
+          description: The credentials were saved. The returned value is them, without the key.
+        "400":
+          content: {}
+          description: "An unknown or disabled provider, a model it does not list, or an invalid key, or no key where one\
+            \ is needed: with none saved, or with another provider. Or the provider refuses the key, does not have the\
+            \ model, or does not answer."
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users are allowed to access this API.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: Save the user's LLM credentials.
+    delete:
+      description: |-
+        Deletes the user's LLM credentials. An open Harmonise run's next transform step then fails with
+        LLM_KEY_MISSING, and its next extract reads no xlsx, docx or PDF file and draws no entity schema; the user
+        cannot start another run until they save new ones.
+      operationId: deleteLlmCredentials
+      responses:
+        "204":
+          content: {}
+          description: The credentials were deleted.
+        "401":
+          content: {}
+          description: |-
+            User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
+             or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: Only curator users are allowed to access this API.
+        "404":
+          content: {}
+          description: The user has no LLM credentials saved.
+        "500":
+          content: {}
+          description: "An internal server error occurred. This indicates an unexpected\
+            \ failure in the Genestack system, please file a bug report to support@genestack.com,\
+            \ including the error details."
+      security:
+      - Access-token: []
+      - Genestack-API-Token: []
+      tags:
+      - LLM
+      summary: Delete the user's LLM credentials.
+components:
+  schemas:
+    LlmProvider:
+      description: |-
+        An LLM provider users choose from, and its models. Its base URL receives the API keys of the users who
+        choose it.
+      properties:
+        id:
+          description: Chosen when the provider is added, and fixed after; an update carries its path's id.
+          maxLength: 64
+          pattern: "^[a-z0-9-]+$"
+          type: string
+        name:
+          description: The name users see.
+          maxLength: 128
+          type: string
+        api:
+          description: The provider's API. OPENAI also covers endpoints compatible with OpenAI's API. Harmonise
+            runs call an LLM over OPENAI only.
+          enum:
+          - ANTHROPIC
+          - OPENAI
+          type: string
+        baseUrl:
+          description: The root of the provider's API, https and without a version, e.g. https://api.anthropic.com.
+            ODM and the run's Pod append the API's own paths, such as /v1/models/<model>. No user info, query or fragment.
+            Fixed once the provider is added.
+          format: uri
+          maxLength: 512
+          pattern: "^https://"
+          type: string
+        models:
+          description: The models users may choose, as the provider names them, in printable ASCII without
+            spaces. ODM returns them sorted.
+          items:
+            maxLength: 128
+            pattern: "^[!-~]+$"
+            type: string
+          minItems: 1
+          type: array
+          uniqueItems: true
+        enabled:
+          default: true
+          description: Whether users can choose the provider, and runs use it.
+          type: boolean
+        apiKey:
+          description: |-
+            A key for the provider, with which ODM looks its models up once: 1 to 1024 printable ASCII characters,
+            without spaces, once trimmed. ODM neither stores nor returns it, and users save keys of their own.
+            Required to add a provider, and in an update that adds a model or changes the API; ignored in any other.
+          format: password
+          maxLength: 1024
+          minLength: 1
+          type: string
+          writeOnly: true
+        updatedAt:
+          description: When the provider was last added or changed, ISO 8601 in UTC.
+          readOnly: true
+          type: string
+      required:
+      - id
+      - name
+      - api
+      - baseUrl
+      - models
+      type: object
+      example:
+        id: anthropic
+        name: Anthropic
+        api: ANTHROPIC
+        baseUrl: https://api.anthropic.com
+        models:
+        - claude-sonnet-5-5
+        enabled: true
+        updatedAt: "2026-10-26T12:00:00Z"
+    LlmCredentials:
+      description: A user's LLM credentials, as ODM returns them, which is without the key.
+      properties:
+        provider:
+          description: Id of the provider.
+          readOnly: true
+          type: string
+        model:
+          readOnly: true
+          type: string
+        status:
+          description: |-
+            USABLE: Harmonise runs can start with them, if the provider still accepts the key. PROVIDER_DISABLED or MODEL_REMOVED: an LLM Providers
+            Administrator disabled the provider or removed the model since, and the user cannot start a run until they
+            choose again, or the provider is enabled again.
+          enum:
+          - USABLE
+          - PROVIDER_DISABLED
+          - MODEL_REMOVED
+          readOnly: true
+          type: string
+        updatedAt:
+          description: When the user last saved them, ISO 8601 in UTC.
+          readOnly: true
+          type: string
+      required:
+      - provider
+      - model
+      - status
+      - updatedAt
+      type: object
+      example:
+        provider: anthropic
+        model: claude-sonnet-5-5
+        status: USABLE
+        updatedAt: "2026-10-26T12:00:00Z"
+    LlmCredentialsUpdate:
+      description: The LLM credentials a user saves.
+      properties:
+        provider:
+          description: Id of an enabled provider.
+          type: string
+        model:
+          description: One of that provider's models.
+          type: string
+        apiKey:
+          description: |-
+            The user's own key for the provider: 1 to 1024 printable ASCII characters, without spaces, once
+            trimmed. Required with no credentials saved, or with another provider than the saved one; left out, the
+            saved key stays. ODM never returns it.
+          format: password
+          maxLength: 1024
+          minLength: 1
+          type: string
+          writeOnly: true
+      required:
+      - provider
+      - model
+      type: object
+      example:
+        provider: anthropic
+        model: claude-sonnet-5-5
+        apiKey: sk-ant-...
+  securitySchemes:
+    Access-token:
+      in: header
+      name: Authorization
+      type: apiKey
+    Genestack-API-Token:
+      in: header
+      name: Genestack-API-Token
+      type: apiKey
