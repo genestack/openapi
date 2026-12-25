@@ -257,6 +257,9 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or  Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
+        "403":
+          content: {}
+          description: The user has no edit access to the study of the object.
         "404":
           content: {}
           description: No object exists with the given ID, or the user has no access to it.
