@@ -76,6 +76,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user does not have the Study Creator role.
+            For example: "Access denied. Required system role: 'Study Creator'."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -108,6 +113,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user does not have the Study Creator role.
+            For example: "Access denied. Required system role: 'Study Creator'."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -181,6 +191,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -257,6 +277,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -330,6 +360,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -431,6 +471,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -475,6 +525,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The `previousVersion` signal group does not exist, or the user cannot see it.
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -510,6 +574,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            The `previousVersion` signal group does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -545,6 +626,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The `previousVersion` signal group does not exist, or the user cannot see it.
       security:
       - Access-token: []
       - Genestack-API-Token: []
@@ -571,6 +666,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            The `previousVersion` signal group does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -616,6 +728,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The `previousVersion` signal group does not exist, or the user cannot see it.
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -652,6 +778,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "400":
+          content: {}
+          description: |-
+            `previousVersion` is empty or holds only whitespace: give the accession of a signal group, or leave it out.
+            For example: "previousVersion must not be blank: give the accession of a signal group, or leave it out."
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyId`).
+            `previousVersion` is in a study that the user cannot edit, or in no study and the user cannot edit it.
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyId`) does not exist, or the user cannot see it.
+            The `previousVersion` signal group does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -700,6 +843,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyAccession`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyAccession`) does not exist, or the user cannot see it.
+            For example: "Object cannot be found. Check that "GSF000123" is ID of existing object."
       security:
       - Access-token: []
       - Genestack-API-Token: []
@@ -747,6 +900,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "403":
+          content: {}
+          description: |-
+            The user has no edit access to the study (`studyAccession`).
+            For example: "You have no edit access to the study GSF000123."
+        "404":
+          content: {}
+          description: |-
+            The study (`studyAccession`) does not exist, or the user cannot see it.
+            For example: "Study file GSF000123 was not found. Please provide correct accession and run the job again."
       security:
         - Access-token: [ ]
         - Genestack-API-Token: [ ]
@@ -771,6 +934,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "404":
+          content: {}
+          description: |-
+            The job does not exist, or another user started it: only the user who started a job can see or change it.
       security:
       - Access-token: []
       - Genestack-API-Token: []
@@ -794,6 +961,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Output"
           description: successful operation
+        "404":
+          content: {}
+          description: |-
+            The job does not exist, or another user started it: only the user who started a job can see or change it.
       security:
       - Access-token: []
       - Genestack-API-Token: []
@@ -822,6 +993,10 @@ paths:
           description: |-
             The job started before ODM 1.66, and its parameters hold file links where 1.66 holds file ids. It cannot restart: start a new import.
              For example: "Job 24 started before ODM 1.66 and holds file links: start a new import".
+        "404":
+          content: {}
+          description: |-
+            The job does not exist, or another user started it: only the user who started a job can see or change it.
       security:
       - Access-token: []
       - Genestack-API-Token: []
@@ -845,6 +1020,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Info"
           description: successful operation
+        "404":
+          content: {}
+          description: |-
+            The job does not exist, or another user started it: only the user who started a job can see or change it.
       security:
       - Access-token: []
       - Genestack-API-Token: []
