@@ -4547,7 +4547,7 @@ paths:
 
         To create the link, the user must have edit access to the study of the expression group.
 
-        You can link one xrefset to many expression groups. You can link an expression group to one xrefset only.
+        You can link one xrefset to many expression groups, but each expression group can have only one linked xrefset.
         If the link already exists, the request is successful and makes no changes.
       operationId: createXrefsetExpressionGroupLink
       parameters:
