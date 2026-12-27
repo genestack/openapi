@@ -159,7 +159,7 @@ paths:
 
         ODM does not change the access of a deactivated user.
 
-        If a group or user has no access, ODM returns `404`. To grant new access, use `POST`.
+        If a group has no access, or a user has no personal access, ODM returns `404`. Access through a group does not count as personal access. To grant new access, use `POST`.
 
         ODM checks every group and user in the request first. If any of them fails a check, ODM returns the error and changes nothing.
       operationId: changeStudyAccess
@@ -222,7 +222,7 @@ paths:
 
         The members of a group keep the access they have through other groups or through personal access.
 
-        If a group or user has no access, ODM returns `404`.
+        If a group has no access, or a user has no personal access, ODM returns `404`. Access through a group does not count as personal access.
 
         ODM checks every group and user in the request first. If any of them fails a check, ODM returns the error and revokes nothing.
       operationId: revokeStudyAccess
@@ -283,7 +283,7 @@ components:
       description: No study exists with the given ID.
     NoAccess:
       content: {}
-      description: No study exists with the given ID, or a group or user in the request has no access to the study.
+      description: No study exists with the given ID, a group in the request has no access to the study, or a user in the request has no personal access to it.
     ServerError:
       content: {}
       description: "An internal server error occurred. This indicates an unexpected\
