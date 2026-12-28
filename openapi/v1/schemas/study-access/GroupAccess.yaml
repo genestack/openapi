@@ -1,0 +1,30 @@
+properties:
+  accession:
+    description: The accession of the group.
+    example: GSG000010
+    type: string
+  name:
+    description: The name of the group. `GET` returns it. Requests ignore it.
+    example: Clinical team
+    type: string
+  memberCount:
+    description: The number of members, deactivated users included. `GET` returns it. Requests ignore it.
+    example: 18
+    format: int32
+    type: integer
+  access:
+    description: Access level. `VIEW` lets the group or user read metadata and data. `EDIT` also lets them edit metadata and add samples and data.
+    enum:
+    - VIEW
+    - EDIT
+    type: string
+  allowExport:
+    description: Export permission. `true` lets the group or user download metadata, data and files.
+    type: boolean
+  lastChanged:
+    description: The time of the last change of the access, or `null` if ODM did not record it. `GET` returns it. Requests ignore it.
+    format: date-time
+    type:
+    - string
+    - "null"
+type: object

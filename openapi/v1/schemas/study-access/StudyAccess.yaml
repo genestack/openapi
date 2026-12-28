@@ -1,0 +1,20 @@
+properties:
+  owner:
+    $ref: "#/components/schemas/Owner"
+  groups:
+    items:
+      $ref: "#/components/schemas/GroupAccess"
+    type: array
+  users:
+    items:
+      $ref: "#/components/schemas/UserAccess"
+    type: array
+type: object
+components:
+  schemas:
+    GroupAccess:
+      $ref: "./GroupAccess.yaml"
+    Owner:
+      $ref: "./Owner.yaml"
+    UserAccess:
+      $ref: "./UserAccess.yaml"

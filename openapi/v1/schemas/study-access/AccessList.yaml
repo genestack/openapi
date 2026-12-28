@@ -1,0 +1,16 @@
+properties:
+  groups:
+    items:
+      $ref: "#/components/schemas/GroupAccess"
+    type: array
+  users:
+    items:
+      $ref: "#/components/schemas/UserAccess"
+    type: array
+type: object
+components:
+  schemas:
+    GroupAccess:
+      $ref: "./GroupAccess.yaml"
+    UserAccess:
+      $ref: "./UserAccess.yaml"
