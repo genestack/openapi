@@ -409,11 +409,13 @@ paths:
           description: Only curator users are allowed to access this API.
         "404":
           content: {}
-          description: No run with this id, or not one the user started; no step with this id in it; or the step has no review payload.
+          description: No run with this id, or not one the user started; no step with this id in it; the step has
+            no review payload; or the storage service no longer has it.
         "503":
           content: {}
-          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request, or, while
-            the run is open, Kubernetes or the run's Pod does not answer; try again.
+          description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the payload,
+            cannot be reached or refused the request, or, while the run is open, Kubernetes or the run's Pod does not
+            answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -471,12 +473,13 @@ paths:
         "404":
           content: {}
           description: No run with this id, or not one the user started; no step with this id in it; the step has
-            no review payload, or its payload is not an extraction; or the extraction has no `entity_schema`, or its
-            `html` is empty or null.
+            no review payload, or its payload is not an extraction; the storage service no longer has the payload;
+            or the extraction has no `entity_schema`, or its `html` is empty or null.
         "503":
           content: {}
-          description: ClickHouse, where the runs' history is kept, cannot be reached or refused the request, or, while
-            the run is open, Kubernetes or the run's Pod does not answer; try again.
+          description: ClickHouse, where the runs' history is kept, or the storage service, which keeps the payload,
+            cannot be reached or refused the request, or, while the run is open, Kubernetes or the run's Pod does not
+            answer; try again.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -491,9 +494,10 @@ paths:
   /api/v1/harmonisation/runs/{id}/files/{fileId}:
     get:
       description: |-
-        Downloads a file a step of the run stored in ODM's internal storage, one of its steps' `storedFiles`: an
-        extract step's input file, or a file of a transform step's Package. Served as an attachment named after the
-        path's last segment. Works once the run is over too: ODM keeps the files. Same access as `.../runs/{id}`.
+        Downloads a file a step of the run stored in ODM's internal storage: one of its steps' `storedFiles`, an
+        extract step's input file or a file of a transform step's Package, served as an attachment named after the
+        path's last segment, or a step's review payload, its `reviewFileId`, served as `review.json`. Works once the
+        run is over too: ODM keeps the files. Same access as `.../runs/{id}`.
       operationId: downloadHarmonisationRunFile
       parameters:
       - description: Id of the run.
@@ -504,7 +508,8 @@ paths:
           format: int64
           minimum: 1
           type: integer
-      - description: The file's number in the run, the `fileId` of one of the run's `storedFiles`.
+      - description: The file's number in the run, the `fileId` of one of the run's `storedFiles`, or a step's
+          `reviewFileId`.
         in: path
         name: fileId
         required: true
@@ -846,6 +851,14 @@ components:
           - transformation
           readOnly: true
           type: string
+        reviewFileId:
+          description: |-
+            The number of the step's review payload among the run's files, once it has one:
+            `.../runs/{id}/files/{fileId}` downloads it as `review.json`. It is numbered with the run's
+            `storedFiles`, which do not list it. Absent in run lists.
+          format: int64
+          readOnly: true
+          type: integer
         review:
           description: |-
             Where the user's review of a successful extract or transform step stands, as ODM computes it.
@@ -884,8 +897,8 @@ components:
           type: string
         fileId:
           description: The file's number in the run, for `.../runs/{id}/files/{fileId}`. The run numbers its files 1,
-            2, 3, … in the order its steps stored them, and a file stored again keeps its number. It is not the
-            file's id in ODM's storage, which the API does not show.
+            2, 3, … in the order its steps stored them, review payloads (`reviewFileId`) included, and a file
+            stored again keeps its number. It is not the file's id in ODM's storage, which the API does not show.
           format: int64
           readOnly: true
           type: integer
