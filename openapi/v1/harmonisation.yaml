@@ -66,7 +66,8 @@ paths:
     post:
       description: |-
         Starts a run for the user: the run's Pod, which ODM steers with calls to it. The run is PENDING until its
-        Pod is ready and has started the run's first step. The user needs usable LLM credentials to start it,
+        Pod is ready and has started the run's first step. The user needs the Study Creator role to start it, as the
+        run's export creates a study as the user, and usable LLM credentials,
         which ODM checks with their provider first, as when they are saved. Each step that calls the LLM
         takes them as they are when it is asked for: credentials saved later apply to the next such step. For each
         export step, ODM issues an API token of the user's in the request that asks for it, named
@@ -98,7 +99,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only curator users with the Study Creator role are allowed to start a run.
         "409":
           content: {}
           description: "The user has no usable LLM credentials: none are saved, their provider is disabled,\
@@ -311,7 +312,8 @@ paths:
       description: |-
         Starts an export step on a READY run with no step queued or running, approving its latest successful
         transformation: the run's Pod uploads the study and samples of the Package that transformation wrote to
-        ODM's multipart imports as the user, and links them. The step's `upload` says what was imported. After a successful export the run takes no
+        ODM's multipart imports as the user, and links them. The step fails if the user does not have the Study
+        Creator role, which the study's import needs. The step's `upload` says what was imported. After a successful export the run takes no
         more pipeline steps. The run then finishes by itself, as `.../finish` does, without a call to it: it is
         FINISHING until its Pod has shut down, then FINISHED.
       operationId: exportHarmonisationRun
