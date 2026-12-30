@@ -1,0 +1,56 @@
+example:
+  id: GSF000210
+  name: Gene Ontology
+  owner:
+    name: Public
+    email: public@genestack.com
+  creationDate: "2026-11-02T09:14:31Z"
+  initializationStatus: COMPLETE
+  obsolete: false
+properties:
+  id:
+    description: Unique identifier (Genestack accession) of the dictionary.
+    type: string
+  name:
+    type: string
+  description:
+    description: Absent when the dictionary has no description.
+    type: string
+  termType:
+    description: The type of the terms, for example `gene`. Absent when the dictionary has no term type.
+    type: string
+  owner:
+    $ref: "#/components/schemas/DictionaryOwner"
+  creationDate:
+    description: The date and time when the dictionary was created, in UTC.
+    format: date-time
+    type: string
+  initializationStatus:
+    description: The initialisation status of the dictionary. The terms are available when it is `COMPLETE`.
+    enum:
+    - NOT_APPLICABLE
+    - NOT_STARTED
+    - PENDING
+    - IN_PROGRESS
+    - COMPLETE
+    - FAILED
+    - CONFIGURATION_ERROR
+    - CONFIGURATION_ERROR_IN_SOURCES
+    - DEPENDENCY_CYCLE_ERROR
+    - SOURCES_NOT_ACCESSIBLE_ERROR
+    type: string
+  obsolete:
+    description: Whether a newer dictionary replaced this one.
+    type: boolean
+required:
+- id
+- name
+- owner
+- creationDate
+- initializationStatus
+- obsolete
+type: object
+components:
+  schemas:
+    DictionaryOwner:
+      $ref: "./DictionaryOwner.yaml"
