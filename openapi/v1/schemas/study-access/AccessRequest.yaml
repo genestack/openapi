@@ -1,0 +1,46 @@
+description: The request must name at least one group or user. Each item must set `access` and `allowExport`.
+properties:
+  groups:
+    items:
+      properties:
+        accession:
+          example: GSG000020
+          type: string
+        access:
+          description: Access level. `VIEW` lets the group or user read metadata and data. `EDIT` also lets them edit metadata and add samples and data.
+          enum:
+          - VIEW
+          - EDIT
+          type: string
+        allowExport:
+          description: Export permission. `true` lets the group or user download metadata, data and files.
+          type: boolean
+      required:
+      - accession
+      - access
+      - allowExport
+      type: object
+    type: array
+  users:
+    items:
+      properties:
+        email:
+          description: The email address of the user. Case-insensitive.
+          example: ana.diaz@example.com
+          type: string
+        access:
+          description: Access level. `VIEW` lets the group or user read metadata and data. `EDIT` also lets them edit metadata and add samples and data.
+          enum:
+          - VIEW
+          - EDIT
+          type: string
+        allowExport:
+          description: Export permission. `true` lets the group or user download metadata, data and files.
+          type: boolean
+      required:
+      - email
+      - access
+      - allowExport
+      type: object
+    type: array
+type: object
