@@ -1,0 +1,44 @@
+example:
+  id: http://purl.obolibrary.org/obo/GO_0009987
+  label: cellular process
+  data:
+    exact_synonyms:
+    - cell physiology
+  relations:
+    subclass_of:
+    - http://purl.obolibrary.org/obo/GO_0008150
+properties:
+  id:
+    description: |-
+      The ID of the term in the dictionary, as in the source file: the full IRI for OWL, OBO and SKOS,
+      the label for CSV.
+    type: string
+  label:
+    description: The preferred label of the term.
+    type: string
+  data:
+    additionalProperties:
+      items:
+        type: string
+      type: array
+    description: |-
+      Other properties from the source file, each a list of strings: `exact_synonyms`, `broad_synonyms`,
+      `narrow_synonyms`, `related_synonyms`, `definitions`, `dbxrefs`, `depicted_by`. A CSV column without a
+      predefined meaning keeps its name. Only the keys the term has. Empty when the term has none.
+    type: object
+  relations:
+    additionalProperties:
+      items:
+        type: string
+      type: array
+    description: |-
+      Related terms by relation type, each a list of term IDs: for example `child_of`, `subclass_of`, `part_of`,
+      `broader`, `narrower`. Only the types the term has. Empty when the term has none.
+      An ID can point to a term outside the dictionary.
+    type: object
+required:
+- id
+- label
+- data
+- relations
+type: object

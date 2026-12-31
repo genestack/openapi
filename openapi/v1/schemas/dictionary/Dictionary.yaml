@@ -1,0 +1,51 @@
+example:
+  meta:
+    pagination:
+      count: 2
+      total: 39354
+      offset: 0
+      limit: 2
+  id: GSF000210
+  name: Gene Ontology
+  owner:
+    name: Public
+    email: public@genestack.com
+  creationDate: "2026-11-02T09:14:31Z"
+  initializationStatus: COMPLETE
+  obsolete: false
+  terms:
+  - id: http://purl.obolibrary.org/obo/GO_0008150
+    label: biological_process
+    data:
+      exact_synonyms:
+      - biological process
+      - physiological process
+    relations: {}
+  - id: http://purl.obolibrary.org/obo/GO_0009987
+    label: cellular process
+    data: {}
+    relations:
+      subclass_of:
+      - http://purl.obolibrary.org/obo/GO_0008150
+allOf:
+- $ref: "#/components/schemas/DictionaryInfo"
+- properties:
+    meta:
+      $ref: "#/components/schemas/MetaResponse"
+    terms:
+      description: One page of the terms of the dictionary, sorted by term ID, ascending, compared as strings.
+      items:
+        $ref: "#/components/schemas/DictionaryTerm"
+      type: array
+  required:
+  - meta
+  - terms
+  type: object
+components:
+  schemas:
+    DictionaryInfo:
+      $ref: "./DictionaryInfo.yaml"
+    DictionaryTerm:
+      $ref: "./DictionaryTerm.yaml"
+    MetaResponse:
+      $ref: "../common/MetaResponse.yaml"

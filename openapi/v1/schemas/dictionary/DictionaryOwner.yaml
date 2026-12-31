@@ -1,0 +1,12 @@
+example:
+  name: Public
+  email: public@genestack.com
+properties:
+  name:
+    type: string
+  email:
+    type: string
+required:
+- name
+- email
+type: object
