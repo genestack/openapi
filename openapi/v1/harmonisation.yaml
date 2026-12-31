@@ -47,7 +47,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "503":
           content: {}
           description: Kubernetes, where the runs' Pods live, or ClickHouse, where their history is kept, cannot
@@ -99,7 +99,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users with the Study Creator role are allowed to start a run.
+          description: Only users with the Study Creator role are allowed to access this API.
         "409":
           content: {}
           description: "The user has no usable LLM credentials: none are saved, their provider is disabled,\
@@ -151,7 +151,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started.
@@ -214,7 +214,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started.
@@ -282,7 +282,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started.
@@ -343,7 +343,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started.
@@ -406,7 +406,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started; no step with this id in it; the step has
@@ -469,7 +469,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started; no step with this id in it; the step has
@@ -535,7 +535,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started; no step of the run stored a file of
@@ -591,7 +591,7 @@ paths:
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
         "403":
           content: {}
-          description: Only curator users are allowed to access this API.
+          description: Only users with the Study Creator role are allowed to access this API.
         "404":
           content: {}
           description: No run with this id, or not one the user started.

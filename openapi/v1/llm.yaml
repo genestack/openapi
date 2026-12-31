@@ -39,9 +39,6 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users and LLM Providers Administrators are allowed to access this API.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -174,9 +171,6 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
         "404":
           content: {}
           description: The user has no LLM credentials saved.
@@ -220,9 +214,6 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
         "500":
           content: {}
           description: "An internal server error occurred. This indicates an unexpected\
@@ -249,9 +240,6 @@ paths:
           description: |-
             User is not authenticated. Please supply a valid Access Token in the `Authorization` HTTP header (e.g. Authorization: bearer [token])
              or Genestack API token in the `Genestack-API-Token` header (this token may be obtained from the Genestack UI _Profile_ page).
-        "403":
-          content: {}
-          description: Only curator users are allowed to access this API.
         "404":
           content: {}
           description: The user has no LLM credentials saved.

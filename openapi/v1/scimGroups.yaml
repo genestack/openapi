@@ -33,7 +33,7 @@ paths:
            Groups can be filtered by displayName only.
            Attribute names and attribute operators used in filters are case insensitive.
            Examples of the request:
-           &nbsp;&nbsp;filter=displayName eq "Curator".
+           &nbsp;&nbsp;filter=displayName eq "Biomarker team".
         in: query
         name: filter
         schema:
