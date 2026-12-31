@@ -19,6 +19,11 @@ properties:
   termType:
     description: The type of the terms, for example `gene`. Absent when the dictionary has no term type.
     type: string
+  parentDictionary:
+    description: |-
+      Unique identifier (Genestack accession) of the parent dictionary. ODM suggests the terms of the parent
+      dictionary together with the terms of this one. Absent when the dictionary has no parent.
+    type: string
   owner:
     $ref: "#/components/schemas/DictionaryOwner"
   creationDate:

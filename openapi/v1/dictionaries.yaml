@@ -68,6 +68,9 @@ paths:
         ## Terms
         Each term has its ID and label. Synonyms, definitions and other properties from the source file are in `data`, and relations to other terms, such as `child_of`, are in `relations`. A term without them has empty `data` or `relations`. A related term can be outside the dictionary, for example `owl:Thing` or a term of another ontology. Terms are returned as stored in the source file: the keys in `data` differ between dictionaries, and obsolete terms of an ontology are returned like other terms.
 
+        ## Parent dictionary
+        A dictionary can have a parent dictionary, given in `parentDictionary`. ODM suggests the terms of both, but `terms` and `total` have only the terms of the dictionary itself. To get all the terms, read the parent dictionary too. The parent dictionary can have its own parent.
+
         ## Paging
         For performance reasons this endpoint returns results in "pages" of limited size. In order to retrieve all matching results the client needs to request multiple pages starting from an offset to the first result. You can do this using the pageOffset query parameter. A value of 0 (the default) instructs the server to return the first page of results, 100 would return a page of results starting from the 101st result and so on. To retrieve all results, iterate through pages using `pageOffset` values of `n * pageLimit` until a page returns fewer results than the page limit, which indicates there are no more results.
 
